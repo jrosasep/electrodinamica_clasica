@@ -1,0 +1,1237 @@
+% !TeX root = ../main.tex
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter{Electrostática en el vacío}
+\label{cap:electrostatica-vacio}
+\begingroup
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\vx}{\vec{x}}
+\newcommand{\vn}{\vec{\nabla}}
+\newcommand{\kc}{\frac{1}{4\pi\varepsilon_0}}
+\newcommand{\distx}{\lVert\vx-\vx'\rVert}
+\newcommand{\daS}{d\vec{a}}
+\newenvironment{esquema}{\begin{center}\begin{tikzpicture}[font=\small,thick,draw=UdeCAzul]}{\end{tikzpicture}\end{center}}
+% Foto 01 | 20261216_190207.jpg
+\section{Densidad de carga, campo eléctrico y potencial}
+Existe una relación lógica entre estos 3 conceptos, $\rho$, $\E$, $\phi$. $\rho$ una densidad de carga volumétrica (en el espacio), un campo eléctrico que cubre el espacio y es generado por la carga encerrada en la región del espacio con densidad de carga $\rho$ (una distribución continua de cargas) y un potencial $\phi$ asociado a $\E$ por $\F=q_0\E$ una fuerza conservativa y $q_0$ una carga de prueba en el espacio con la que se mide u observa el campo eléctrico generado en el espacio por $\rho$. Se deduce $\phi$ de dos formas distintas.
+\[
+ \F=q_0\E=-\frac{\p U}{\p\rvec}
+ \quad\Longrightarrow\quad
+ \int_a^b\E\cdot d\rvec=-\frac{U}{q_0}=-\phi+K.
+\]
+Entonces este potencial $\phi$ asociado a $\E$ dado por
+\[
+ \phi+K=-\int\E\cdot d\rvec
+\]
+donde $K$ es una constante real arbitraria, por lo que en principio se define a conveniencia y físicamente se puede interpretar como un punto de referencia donde se está midiendo el potencial. Por convención se define a $K:=\phi(\infty)$ como el potencial electrostático de traer una partícula libre con carga y masa desde el infinito, como es una partícula libre entonces $\phi(\infty)=0$, el potencial en el infinito es nulo.
+
+% Lectura dudosa: nexo antes de «circulación» en la última línea.
+Entonces podemos expresar el potencial electrostático como la trayectoria continua desde el infinito a un punto del espacio, de una carga de prueba $q_0$ que atraviesa un campo eléctrico $\E$ en cada punto de su trayectoria, una circulación de campo eléctrico en la trayectoria
+\[
+ \phi(r)=-\int_\infty^r\E\cdot d\rvec'.
+\]
+% Foto 02 | 20261216_190220.jpg
+Como hemos definido el potencial como $\dfrac{U}{q_0}=\phi$, donde $U$ es una energía potencial electrostática, notemos que es posible expresar la relación entre $\phi$ y $\E$ de forma alternativa, dado que la fuerza electrostática es conservativa
+\[
+ \F=q_0\E=-\frac{\p U}{\p\vx}=-\frac{\p}{\p\vx}(q_0\phi)
+ \quad\Longrightarrow\quad \E=-\frac{\p\phi}{\p\vx}
+\]
+donde
+\[
+ \frac{\p}{\p\vx}:=\vn=\frac{\p}{\p x^1}\hat x^1+
+ \frac{\p}{\p x^2}\hat x^2+\cdots+\frac{\p}{\p x^n}\hat x^n.
+\]
+Por lo tanto, se tienen las siguientes relaciones entre potencial electrostático y campo eléctrico
+\[
+ \E=-\vn\phi,\qquad \phi=-\int_\infty^r\E\cdot d\rvec'.
+\]
+El campo eléctrico es perpendicular a toda superficie equipotencial.
+\begin{esquema}
+\draw[eje] (0,0)--(0,4.5) node[above] {$\phi(x,y)$};
+\draw[eje] (0,0)--(11.5,0);
+\draw[eje] (0,0)--(-.9,-.8);
+\foreach \s in {0,.45,.9,1.35,1.8}{
+ \draw[UdeCAzul!80] plot[domain=0:10,samples=85,smooth]
+ (\x+.65*\s,{.32+.14*\s+(2-.58*\s)*exp(-(\x-2.2)^2/1.2)+(3.5-.85*\s)*exp(-(\x-8)^2/2.4)});
+}
+\foreach \x in {1.4,2,2.5,3.1,6.5,7.2,7.8,8.3,8.9,9.6}{
+ \foreach \s in {0,.9,1.8}{
+ \draw[vecdorado] (\x+.65*\s,{.32+.14*\s+(2-.58*\s)*exp(-(\x-2.2)^2/1.2)+(3.5-.85*\s)*exp(-(\x-8)^2/2.4)}) --++({.24*(\x-2.2-5.8*(\x>5))},-.44);
+ }}
+\node[align=center] at (2.8,3.5) {Curvas de nivel\\Superficies equipotenciales};
+\draw[eje] (2.4,3)--(2.1,2.35);
+\node[align=left,right] at (9.45,3.74) {El potencial varía\\rápidamente\\$\Rightarrow$ campo eléctrico fuerte};
+\node[below,align=center] at (5,-.1) {Potencial casi constante $\Rightarrow$ campo eléctrico débil};
+\end{esquema}
+Las líneas de campo eléctrico son siempre perpendiculares a las superficies equipotenciales.
+% Foto 03 | 20261216_190235.jpg
+\[
+ W=-\Delta U=\int_a^b\F\cdot d\vec l=U(b)-U(a)
+\]
+\[
+ -\int_a^b\E\cdot d\vec l=\phi(b)-\phi(a)
+\]
+Diferencia de potencial, trabajo por unidad de carga que debe realizar un agente externo para mover una carga de prueba lentamente desde un punto $a$ a un punto $b$ en contra de un campo eléctrico.
+
+En conclusión, el campo eléctrico es el \guillemotleft{}motor\guillemotright{} que impulsa a las cargas, mientras que el potencial es un mapa topográfico que define los caminos que esas cargas seguirán de forma natural.
+
+\subsection{Distribución de carga continua}
+Ahora, para determinar las relaciones entre \guillemotleft{}$\rho$ y $\E$\guillemotright{} y \guillemotleft{}$\rho$ y $\phi$\guillemotright{}. Para $\rho$ y $\E$ tomemos una distribución de carga continua en el espacio. Construyendo un sistema de referencia inercial y un sist.\ de coordenadas $Ox^1x^2x^3$ tal que $\vx'$ representa un vector contenido en la región del espacio cerrado que constituye la distribución de cargas continuas con densidad $\rho$.
+
+\begin{minipage}{.34\linewidth}
+\begin{esquema}
+\draw[frente] (.1,-1.5) to[out=120,in=180] (1,-1) to[out=0,in=80] (2.2,-2.2) to[out=-100,in=0] (-.5,-3) to[out=180,in=-80] (.1,-1.5);
+\foreach \a/\i in {215/1,0/2,90/3}\draw[eje] (0,0)--(\a:2) node[above] {$x^\i$};
+\draw[vecazul] (0,0)--(1.25,1.4) node[above] {$\vx$};
+\draw[vecazul] (0,0)--(.6,-1.9) node[below] {$\vx'$};
+\draw[vecdorado] (.6,-1.9)--(1.25,1.4) node[midway,right] {$\vx-\vx'$};
+\end{esquema}
+\end{minipage}\hfill
+\begin{minipage}{.63\linewidth}
+Sea $\vx$ un vector arbitrario en el espacio y sea $d\E$ una contribución infinitesimal de campo eléctrico generado por un elemento infinitesimal de carga $dq$ de la distribución cuya posición en el espacio es $\vx'$, entonces por ley de Coulomb para cargas puntuales se tendrá
+\[
+ d\F=q_0\,d\E=\kc\frac{q_0\,dq}{\distx^3}(\vx-\vx').
+\]
+\end{minipage}
+% Foto 04 | 20261216_190249.jpg
+La suma continua de los $dq$ que componen el arreglo de cargas continuas, que generan campo eléctrico $d\E$ en el punto $\vx$ (por principio de superposición lineal) nos da el campo eléctrico neto en $\vx$, de este modo
+\[
+ \E(\vx)=\kc\int\frac{dq}{\distx^3}(\vx-\vx')
+\]
+donde $dq=\rho(\vx')\,dV$ (el elemento infinitesimal de carga es igual a la densidad de carga en el punto $\vx'$ por el elemento de volumen). Por lo tanto,
+\[
+ \E(\vx)=\kc\int_\Omega\frac{\rho(\vx')(\vx-\vx')}{\distx^3}\,dV
+\]
+donde $\Omega$ es la región del espacio donde está contenida la distribución de carga.
+
+\subsection{Ley de Gauss}
+Por otra parte, podemos relacionar $\rho$ con campo eléctrico por medio de la ley de Gauss. Para ello consideremos una carga puntual $q$ en un punto en el espacio. Ahora tomamos una superficie Gaussiana esférica con centro en la carga $q$, de este modo el flujo de campo eléctrico que atraviesa la superficie es simétrico en todo el cascarón esférico y es dado por
+\[
+ \Phi_E=\oint\E\cdot d\vec A=\lVert\E\rVert(4\pi r^2)
+ =\left(\kc\frac{q}{r^2}\right)(4\pi r^2)
+\]
+\begin{equation*}\tag{1}
+ \therefore\quad\oint\E\cdot d\vec A=\frac{q}{\epsz}.
+\end{equation*}
+% Foto 05 | 20261216_190304.jpg
+Ahora supongamos que se tiene una distribución de cargas puntuales $q_i$, donde por superposición lineal el campo eléctrico generado en todo el espacio por estas cargas es
+\[
+ \E=\sum_{i=1}^n\E_i.
+\]
+Consideremos una superficie Gaussiana esférica en cada carga $q_i$ centrada en ella respectivamente, el flujo que atraviesa cada superficie es (1).
+
+Se tiene de forma extraña
+\[
+ \oint\E\cdot\daS
+ =\underbrace{\sum_{i=1}^n\oint\E_i\cdot\daS}_{\text{principio de superposición lineal}}
+ =\sum_{i=1}^n\frac{q_i}{\epsz}=\frac{Q_{\rm enc}}{\epsz}
+\]
+\begin{equation*}\tag{2}
+ \Longrightarrow\quad\oint\E\cdot\daS=\frac{Q_{\rm enc}}{\epsz}.
+\end{equation*}
+Puesto que la superficie Gaussiana en (2) es distinta a la superficie Gaussiana en (1), gráficamente
+\begin{esquema}
+\draw[dashed] (0,0) ellipse (4.8 and 2);
+\foreach \x/\y/\i in {-3/.45/2,-.9/-.52/1,1.1/1/3,1.58/-.83/4}{
+ \draw[dashed] (\x,\y) circle (.54);
+ \fill (\x,\y) circle (1.5pt) node[below] {$q_\i$};
+ \node[right] at (\x+.5,\y+.15) {$\oint\E_{\i}\cdot\daS$};
+}
+\node[right] at (4.9,0) {$\displaystyle\oint\E\cdot\daS=\sum_{i=1}^n\oint\E_i\cdot\daS$};
+\end{esquema}
+\emph{Revisar cálculo integral complejo\ldots}
+\begin{align*}
+ \oint\E\cdot\daS&=\oint\left(\sum_{i=1}^n\E_i\right)\cdot\daS
+ =\oint\E_1\cdot\daS+\oint\E_2\cdot\daS+\cdots+\oint\E_n\cdot\daS\\
+ &=\frac{q_1}{\epsz}+\frac{q_2}{\epsz}+\cdots+\frac{q_n}{\epsz}=\frac{Q_{\rm enc}}{\epsz}.
+\end{align*}
+% Foto 06 | 20261216_190324.jpg
+Cabe decir o más bien aclarar que físicamente la interpretación del flujo que atraviesa una superficie (flujo de campo vectorial) es contabilizar el número de líneas de campo que atraviesan la superficie.
+\begin{esquema}
+\foreach \t in {-3,...,3} \draw[thin] (0,0)--(2,.27*\t);
+\draw[frente] (1.1,-1.25) to[bend right=22] (3,-1) to[bend right=24] (3.2,1.6) to[bend right=15] (1.5,1.2) node[below right] {$\Omega$} to[bend left=22] cycle;
+\foreach \t in {-3,...,3} \draw[vecdorado] (2,.27*\t)--(5,.63*\t);
+\node[right] at (5,1.89) {$\vec F$};
+\node at (7.3,0) {$\displaystyle\Phi_{\vec F}=\int_\Omega\F\cdot d\vec A$};
+\end{esquema}
+En nuestro caso, se considera una superficie cerrada de geometría arbitraria. Esta encierra las cargas encontradas en la región del espacio que esta envuelve. Las cargas producen campos eléctricos, las cargas están fijas, en consecuencia estos son campos electrostáticos.
+
+La superficie considerada es atravesada por el campo eléctrico producido por las cargas, el cual es dado por la superposición lineal de los campos eléctricos individuales generados por las cargas individuales. La idea importante es el flujo de campo eléctrico que atraviesa la superficie
+\begin{equation*}\tag{3}
+ \Phi_E=\oint_\Omega\E\cdot d\vec A
+\end{equation*}
+como ya se ha dicho, (3) contabiliza las líneas de campo que atraviesan esta. Luego, esquemáticamente
+\begin{esquema}
+\draw[dashed] (0,0) ellipse (2.4 and 1.52) node[pos=.16,above] {$S$};
+\foreach \x/\y/\i in {-1.6/-.48/1,-1/.52/2,-.35/-.69/3,.25/.97/4,.85/.15/5,1.7/-.41/6}{
+ \fill (\x,\y) circle (2pt) node[right] {$q_\i$};
+ \fill (\x+10,\y) circle (2pt) node[below] {$q_\i$};
+ \draw[dashed] (\x+10,\y) circle (.43);
+}
+\node at (4.98,0) {$\displaystyle\oint_S\E\cdot\daS=\sum_{i=1}^6\oint_{S_i}\E_i\cdot\daS$};
+\end{esquema}
+El número de líneas de campo que atraviesa $S$ es igual a la suma de las líneas de campo que atraviesan $S_i$.
+\[
+ \therefore\quad \oint\E\cdot\daS=\frac{Q_{\rm enc}}{\epsz}.
+\]
+% Foto 07 | 20261216_190335.jpg
+Esta idea la podemos expandir para distribuciones continuas de cargas, considerando en vez de cargas puntuales $q$ elementos infinitesimales de carga $dq$, de modo que la carga encerrada total será igual a la suma integral de estos $dq$ encerrados en la región que cubre la superficie gaussiana.
+\[
+ Q_{\rm enc}=\int_V dq=\int_V\rho(\vx')\,dV
+\]
+De este modo se obtiene (4).
+\begin{equation*}\tag{4}
+ \oint\E\cdot\daS=\frac{Q_{\rm enc}}{\epsz}=\frac{\int_V\rho\,dV}{\epsz}
+\end{equation*}
+Ahora, utilizando el Teorema de la divergencia, observamos que
+\[
+ \oint_{\p V}\E\cdot\daS=\frac1{\epsz}\int_V\rho\,dV
+ \ \Longrightarrow\ \int_V\vn\cdot\E\,dV=\frac1{\epsz}\int_V\rho\,dV
+ \ \Longrightarrow\ \vn\cdot\E=\frac{\rho}{\epsz}.
+\]
+Se obtiene la ley de Gauss en su forma diferenciable. Aquí, hemos deducido otra relación entre $\E$ y $\rho$. En total llevamos las siguientes relaciones
+\begin{itemize}
+\item $\displaystyle\E=\kc\int_\Omega\frac{\rho(\vx')(\vx-\vx')}{\distx}\,d^3x'$
+% Original: en esta recapitulación el denominador no lleva el cubo de la página 4.
+\quad (Campo eléctrico generado por una distribución de cargas continuas).
+\item $\displaystyle\oint\E\cdot\daS=\frac Q{\epsz}\ \Longleftrightarrow\ \vn\cdot\E=\frac\rho{\epsz}$
+\quad (Ley de Gauss integral y diferencial. Contabiliza líneas de campo que cruzan una superficie cerrada).
+\item $\displaystyle\phi(\rvec)=-\int_\infty^{\rvec}\E(\rvec')\cdot d\rvec'$
+\quad (Potencial electrostático. Energía por unidad de carga necesaria para mover lentamente una carga de prueba desde un punto $A$ hacia un punto $b$ en oposición de un campo eléctrico).
+\item $\displaystyle\E=-\vn\phi$
+\quad (El campo eléctrico es conservativo, por lo que se le puede asociar un potencial eléctrico a él). Situación electrostática.
+\end{itemize}
+% Foto 08 | 20261216_190410.jpg
+\subsection{Ecuaciones de Poisson y de Laplace}
+Ahora, relacionaremos $\rho$ con $\phi$. Consideremos las ecuaciones $\vn\cdot\E=\rho/\epsz$ y $\E=-\vn\phi$, combinadas estas ecuaciones, se deduce la ecuación de Poisson, la cual nos da información del potencial electrostático en una región del espacio que contiene una subregión que contiene una distribución de cargas continuas
+\[
+ \vn\cdot\E=\vn\cdot(-\vn\phi)=-\lap\phi=\frac\rho{\epsz}.
+\]
+Por lo tanto,
+\begin{equation*}\tag{5}
+ \lap\phi=-\frac\rho{\epsz}.
+\end{equation*}
+De inmediato se deduce de (5) la ecuación de Laplace si se considera el potencial electrostático asociado a un campo eléctrico que cubre una región del espacio donde la distribución de cargas continuas que lo genera no está contenida en este, es decir $\rho=0$ sobre esta región.
+\[
+ \lap\phi=0.
+\]
+(5) es la relación diferenciable entre $\rho$ y $\phi$.
+
+Podemos usar la ecuación $\phi(\rvec)=-\int_\infty^{\rvec}\E(\rvec')\cdot d\rvec'$ sobre el campo eléctrico generado por una carga puntual para deducir una relación integral entre $\rho$ y $\phi$. De modo
+\begin{align*}
+ \phi(\rvec)&=-\int_\infty^{\rvec}\E(\rvec')\cdot d\rvec'
+ =-\int_\infty^r\left(\kc\frac q{r'^2}\hat r'\right)\cdot d\rvec'\\
+ &=-\frac q{4\pi\epsz}\int_\infty^r\frac1{r'^2}\,dr'
+ =-\frac q{4\pi\epsz}\left.\left(-\frac1{r'}\right)\right|_\infty^r=\kc\frac qr.
+\end{align*}
+% Foto 09 | 20261216_190424.jpg
+\begin{equation*}\tag{6}
+ \therefore\quad\phi(\rvec)=\kc\frac qr.
+\end{equation*}
+Sin embargo aún no encontramos la relación entre $\phi$ y $\rho$, para ello consideremos ahora que $\E$ es generado por una distribución continua de cargas. De este modo, para un $dq$ tendremos un $d\phi$ en un punto $\vx$, con $dq$ ubicado en $\vx'$ y $\vx'$ un punto en la región $\Omega$ donde se encuentra la distribución continua de cargas.
+
+De este modo, es claro que el potencial electrostático sigue el principio de superposición lineal, dado que este está directamente asociado al campo eléctrico generado por la distribución de cargas continuas por medio de $\vn\phi=-\E$, entonces se sigue con que el potencial electrostático en un punto arbitrario en el espacio es igual a la suma continua de las contribuciones diferenciales de $\phi$, $d\phi$ \guillemotleft{}inducidas\guillemotright{} por los elementos infinitesimales de carga $dq$, siguiendo la ecuación (6) de modo
+\[
+ d\phi(\vx)=\kc\frac{dq}{\distx}.
+\]
+\begin{align*}
+ \phi(\rvec)&=\int d\phi=\int\kc\frac{dq}r
+ =\int_V\kc\frac{\rho\,dV}{\distx}
+ =\kc\int_\Omega\frac{\rho(\vx')}{\distx}\,d^3x',\\
+ \therefore\quad\phi(\rvec)&=\kc\int_\Omega\frac{\rho(\vx')}{\distx}\,d^3x'.
+\end{align*}
+Finalmente, notemos que la diferencia de potencial interpretada como desplazar una carga de prueba desde un punto $a$ hacia un punto $b$ en oposición de un campo eléctrico, $\phi=-\int_a^b\E\cdot d\vec l$. En el caso de desplazar una carga de prueba sobre una trayectoria cerrada de un punto $a$ hacia $b$, tal que $b$ coincide con $a$, entonces no hay energía sobre carga puesto
+% Foto 10 | 20261216_190444.jpg
+que la carga, pese a que cambia de posición en el tiempo, el trabajo neto ejercido es nulo. De aquí se obtiene la ecuación
+\begin{equation*}\tag{7}
+ \oint_C\E\cdot d\rvec=0,
+\end{equation*}
+la cual es válida para toda trayectoria o camino cerrado. Ahora, consideremos una superficie abierta $S$ cuya frontera o contorno es igual trayectoria $C$ que sigue la carga, es decir $C=\p S$, del Teorema de Stokes se sigue
+\[
+ 0=\oint_{\p S}\E\cdot d\rvec=\iint_S\vn\times\E\,dS
+\]
+\begin{equation*}\tag{8}
+ \Longleftrightarrow\quad\vn\times\E=0.
+\end{equation*}
+Por lo tanto, el rotacional de un campo electrostático es nulo, lo cual es equivalente a que la circulación de un campo electrostático sobre una trayectoria cerrada es nulo. En conclusión, hemos relacionado $\rho$, $\phi$ y $\E$ comprendiendo por medio la física implicada en estas ecuaciones.
+\begin{align*}
+ \E(\vx)&=\kc\int_\Omega\frac{(\vx-\vx')}{\distx^3}\rho(\vx')\,d^3x',&
+ \vn\cdot\E&=\frac{\rho}{\epsz},\\
+ \phi(\vx)&=\kc\int_\Omega\frac{\rho(\vx')}{\distx}\,d^3x',&
+ \lap\phi&=-\frac\rho{\epsz},\quad\lap\phi=0,\\
+ \phi(\rvec)&=-\int_\infty^r\E(\rvec')\cdot d\rvec',& \E&=-\nabla\phi,\\
+ \oint\E\cdot d\rvec&=0,&\vn\times\E&=0.
+\end{align*}
+% Foto 11 | 20261216_190500.jpg
+\section{Trabajo necesario para construir una distribución de cargas estacionarias}
+Sobre el trabajo necesario para construir una distribución de cargas estacionarias (continua o discreta) no se hablará en profundidad, puesto que he estudiado recientemente. Solo haré diagramas o figuras y ecuaciones.
+
+\begin{esquema}
+\foreach \y/\i in {0/0,-1.8/1,-4/2,-7/n}\node at (-1,\y) {$t_{\i}$};
+\draw (0,0) node[left] {$\infty$} to[out=30,in=140] (1,-.1) to[out=-45,in=140] (2.5,-.4);
+\fill (2.5,-.4) circle (2pt) node[right] {$q_1$};
+\node[right] at (3.5,0) {$W_1=0$};
+\draw (0,-2.6) node[left] {$\infty$} to[out=80,in=200] (1.3,-2);
+\draw[vecazul] (1.3,-2) node[below] {$q_2$}--(2.9,-1.5) node[midway,above] {$r_{12}$} node[right] {$q_1$};
+\node[right] at (3.5,-1.9) {$\displaystyle W_2=-q_2\int_\infty^{r_{12}}\kc\frac{q_1}{r'^2}\,dr'=-\kc\frac{q_2q_1}{r_{12}}=-q_2\phi_1$};
+\draw (2.9,-2.9) node[right] {$\infty$} to[bend right] (1.3,-4) node[left] {$q_3$};
+\draw[vecazul] (1.3,-4)--(2.9,-4) node[midway,above] {$r_{13}$} node[right] {$q_1$};
+\draw[vecazul] (1.3,-4)--(1.3,-5.15) node[midway,right] {$r_{23}$} node[below] {$q_2$};
+\node[right] at (3.5,-4) {$\displaystyle W_3=-q_3\left(\kc\frac{q_1}{r_{13}}+\kc\frac{q_2}{r_{23}}\right)=-q_3(\phi_1+\phi_2)$};
+\node at (4,-5.6) {$\vdots$};
+\draw (2.8,-5.85) node[right] {$\infty$} to[bend right] (1.3,-7);
+\fill (1.3,-7) circle (2pt);
+\foreach \a in {215,230,...,365}{\draw[eje] (1.3,-7)--++(\a:1.6) ++(\a:.1) node {$\cdot$};}
+\node[right] at (3.5,-6.9) {$\displaystyle W_n=-q_n\sum_{i=1}^{n-1}\phi_i(\rvec_n),\qquad\lVert\rvec_n-\rvec_i\rVert=r_{in}$};
+\node[right] at (4,-8.2) {$\displaystyle=-q_n\sum_{i=1}^{n-1}\left(\kc\frac{q_i}{\lVert\rvec_n-\rvec_i\rVert}\right)$};
+\end{esquema}
+El trabajo o energía neta que guarda o almacena esta configuración estacionaria de cargas es
+\[
+ W=\frac12\sum_{i=1}^n\sum_{j\ne i}^n q_i\,\phi_j(\vx_i).
+\]
+% Foto 12 | 20261216_190512.jpg
+Para una distribución continua, una configuración estacionaria, la energía contenida en ella es determinada por
+\[
+ W=\frac12\int_\Omega\rho(\vx)\,\phi(\vx)\,d^3x
+\]
+donde el trabajo parece ser ahora un campo escalar que indica la energía en un punto $\vx$ del espacio.
+
+Por medio de la ecuación $\vn\cdot\E=\rho/\epsz\Rightarrow\epsz\vn\cdot\E=\rho$ se deduce la ecuación (por medio de integrar por partes)
+\[
+ W=\frac{\epsz}2\left[-\int_\Omega\E(\nabla\phi)\,d^3x+\oint_{\p\Omega}\phi\E\cdot d\vec A\right]
+\]
+donde $\nabla\phi=-\E$, entonces
+\[
+ W=\frac{\epsz}2\left(\int_\Omega\lVert\E\rVert\,d^3x+\oint_{\p\Omega}\phi\E\cdot d\vec A\right)
+\]
+% Original: la potencia 2 aparece en la expresión final.
+donde el segundo término, para $\Omega$ en todo el espacio, se anula puesto que $\R^3$ no tiene contorno. Por lo tanto, la energía contenida en la configuración estacionaria de cargas en todo el espacio es dado por
+\[
+ W=\frac{\epsz}2\int_\Omega\lVert\E\rVert^2\,d^3x.
+\]
+El trabajo o energía potencial almacenada no sigue el principio de superposición lineal puesto que crece con el cuadrado de la magnitud del campo eléctrico.
+% Foto 13 | 20261216_190523.jpg
+\section{Conductores}
+\textbf{Conductor perfecto} (ideal). Contiene un \underline{suministro ilimitado de cargas libres}. En un conductor metálico, en cambio, uno o más electrones por átomo son libres de desplazarse.
+
+\subsection{Propiedades electrostáticas básicas de los conductores ideales}
+\begin{enumerate}[label=\roman*)]
+\item $\E=0$ dentro del conductor. Esto es natural de la definición de conductor ideal, pues si este es un suministro ilimitado de cargas libres entonces de inmediato se deja en evidencia la ausencia de un potencial electrostático no nulo en el conductor. Cargas libres implican $\phi=0\Rightarrow-\vn\phi=-\vn(0)=0=\E$. Luego, el campo eléctrico dentro del conductor es nulo. Sin embargo, esta interpretación no es físicamente satisfactoria.
+
+La idea física (muy ideal cabe decir) es que el conductor en presencia de un campo eléctrico externo instantáneamente será polarizado, de modo que cargas de igual signo a las que generan el campo se verán repelidas por este y se agruparán por la cara del conductor por donde salen las líneas de campo, en cambio las de distinto signo se verán atraídas por el campo eléctrico y se agruparán en la superficie por donde entra el campo, quedando cargas estacionarias inducidas en la superficie del conductor.
+\begin{esquema}
+\draw[frente] (0,0)--(2,0)--(3,3)--(1,3)--cycle;
+\foreach \y in {.25,.75,...,2.75}{
+ \draw[vecazul] (-2,\y)--(\y/3,\y);
+ \draw[vecazul] (2+\y/3,\y)--(5,\y);
+ \node at (.22+\y/3,\y) {$-$};\node at (1.78+\y/3,\y) {$+$};
+ \draw[vecdorado] (1.5+\y/3,\y)--(.5+\y/3,\y);
+}
+\node[below] at (1,0) {$E_i$};\node[below] at (4,0) {$E_o$};
+\end{esquema}
+Esta polarización de cargas inducidas genera un campo eléctrico al interior del conductor que en la condición de equilibrio o estacionaria se iguala en magnitud pero se invierte en dirección (quizá no necesariamente) respecto al campo eléctrico externo. En consecuencia el campo eléctrico neto en el conductor es nulo.
+% Foto 14 | 20261216_190536.jpg
+\item Entonces el campo eléctrico en el interior del conductor es nulo, por un argumento físico ideal, pero válido con la observación empírica. Notemos que, por la ley de Gauss se deduce que la densidad volumétrica de carga en el conductor es nula, a saber
+\[
+ \vn\cdot\E=\frac{\rho}{\epsz}\quad\Longrightarrow\quad
+ \vn\cdot(0)=0=\frac\rho{\epsz}\quad\Longrightarrow\quad\rho=0.
+\]
+Por lo tanto, en un conductor ideal la densidad volumétrica de carga es nula. Solo existen cargas inducidas en la superficie de este.
+\item Toda la carga neta reside en la superficie.
+\item Un conductor es un equipotencial.
+
+Se deduce de $\E=0$,
+\[
+ \E=0=-\nabla\phi\quad\Longrightarrow\quad\phi=K,\qquad K\in\R
+\]
+el potencial es constante en el conductor.
+\item $\E$ es perpendicular a la superficie, justo fuera de un conductor.
+\begin{esquema}
+\draw[frente] plot[smooth cycle,tension=.78] coordinates {(-4,0)(-2.8,.32)(0,1.48)(2.9,.2)(4,0)(3,-1.33)(0,-.7)(-3,-1.12)};
+\node[align=center] {Conductor\\$\E=0$};
+\foreach \x/\y/\a in {-4/0/160,-2.8/.32/114,-1.45/1/118,0/1.48/90,1.5/.94/60,2.9/.2/70,4/0/22,3/-1.33/-76,1.5/-1.03/-113,0/-.7/-90,-1.6/-.95/-81,-3/-1.12/-100}{
+ \begin{scope}[shift={(\x,\y)},rotate=\a]
+ \draw[vecazul] (0,0)--(.83,0);\draw[thin] (0,.12)--(.12,.12)--(.12,0);
+ \end{scope}}
+\end{esquema}
+\end{enumerate}
+% Foto 15 | 20261216_190548.jpg
+\subsection*{Example 2.9}
+\textit{Find the energy of a uniformly charged spherical shell of total charge $q$ and radius $R$.}
+
+Use equation $W=\frac12\int_\Omega\rho\phi\,d^3x$ in the appropiate to surface charges.
+Now, the potential at the surface of the sphere is
+\begin{equation*}\tag{1}
+ \phi(R)=\kc\frac qR
+\end{equation*}
+and the question is how can defined the volumetric density in all the space for only the spherical shell with density of charge $\sigma$?
+
+Tal parece que dejamos $\sigma(\theta,\varphi)$ variar en las coordenadas angulares, \textquestiondown{}por qué? Dada la simetría angular del sistema suponemos, y la delta $\delta(r-R)$, tiene sentido\ldots\ entonces
+\begin{equation*}\tag{2}
+ \rho(r,\theta,\varphi)=\sigma(\theta,\varphi)\delta(r-R).
+\end{equation*}
+De este modo, empleando coordenadas esféricas $d^3x=r^2\sin\theta\,dr\,d\theta\,d\varphi$ se tiene para la energía almacenada en la superficie del cascarón esférico
+\begin{align*}
+ W&=\frac12\int_0^\infty\int_0^{2\pi}\int_0^\pi
+ \sigma(\theta,\varphi)\delta(r-R)\left(\kc\frac qR\right)r^2\sin\theta\,dr\,d\theta\,d\varphi\\
+ &=\frac{\sigma qR}{8\pi\epsz}(2\pi)(2),\qquad \sigma=\frac q{4\pi R^2}\\
+ &=\frac{q^2}{8\pi\epsz R}.
+\end{align*}
+% Foto 16 | 20261216_190601.jpg
+Una forma alternativa de intuir el hecho de que el campo eléctrico entra o sale del conductor perpendicular a su superficie es considerando que la superficie del conductor al ser inducidas cargas en la superficie de este en presencia de un campo eléctrico externo, la superficie se comporta como una superficie equipotencial. Luego, el campo eléctrico es perpendicular a ella y por tanto a la superficie del conductor.
+
+\subsection{Cavidades}
+\begin{minipage}{.45\linewidth}
+\begin{esquema}
+\draw[frente] plot[smooth cycle] coordinates {(-3,0)(-2.3,2)(.4,3.45)(2.75,1.2)(2.9,-.65)(.5,-2)(-1.9,-3.2)};
+\foreach \x/\y/\s in {-2.7/0/+,-2.35/1/+,-2/2/+,-1.4/2.5/+,-.7/2.9/+,0/3.1/+,.8/3/+,1.5/2.45/+,2.1/1.7/+,2.6/.9/+,2.75/.1/+,2.6/-.7/-,1.95/-1.15/-,1.2/-1.48/-,.4/-1.8/-,-.4/-2.25/-,-1.1/-2.66/-,-1.9/-2.94/-,-2.4/-2.4/-,-2.55/-1.6/-,-2.7/-.8/-}
+ \node at (\x,\y) {$\s$};
+\foreach \x/\y/\s/\q/\a/\b in {.6/1.55/-/q/.1/.76,-1.1/-1.35/+/{-q}/.76/.13}{
+ \begin{scope}[shift={(\x,\y)}]
+ \draw[fill=white] (0,0) circle (.84);
+ \foreach \t in {0,45,...,315}{
+ \node at (\t:1.01) {$\s$};\draw[eje] (\t:\a)--(\t:\b);}
+ \node[fill=white,inner sep=1pt] {$\q$};
+ \end{scope}}
+\node at (1,-.45) {$\E=0$};
+\node[align=center,font=\scriptsize] at (-1.35,.5) {Regiones aisladas\\del resto del espacio};
+\end{esquema}
+\end{minipage}\hfill
+\begin{minipage}{.53\linewidth}
+Los campos eléctricos externos son cancelados en la superficie externa por la carga inducida ahí. Ningún campo eléctrico externo penetra al conductor.
+
+De manera análoga, los campos eléctricos generados por las cargas al interior de las cavidades quedan anulados en las superficies de estas por las inducidas de signo contrario en tales superficies (internas).
+\end{minipage}
+
+La carga en el interior del conductor es comunicada al exterior por medio de la carga inducida en la superficie exterior del conductor.
+
+La carga inducida al interior del conductor es igual en magnitud y de signo contrario a la que se encuentra en la cavidad. Por ley de Gauss (integral)
+\[
+ \oint\E\cdot\daS=\frac{Q_{\rm enc}}{\epsz}=\frac{q+q_{\rm ind}}{\epsz}
+ \ \Rightarrow\ \oint(\vec 0)\cdot\daS=0\ \Rightarrow\ q=-q_{\rm ind}.
+\]
+% Foto 17 | 20261216_190612.jpg
+Entonces, si el conductor es eléctricamente neutro en su interior, debe haber una carga $+q_{\rm ind}=-q$ en su superficie exterior.
+\subsection*{Example 2.10}
+\textit{An uncharged spherical conductor centered at the origin has a cavity of some weird shape carved out of it. Somewhere within the cavity is a charge $q$. Question: What is the field outside the sphere?}
+\begin{esquema}
+\draw[frente] (0,0) circle (2);
+\foreach \t in {0,15,...,345}\node at (\t:1.82) {$+$};
+\draw[fill=white] plot[smooth cycle] coordinates {(-.6,.6)(.15,.45)(.8,.88)(.63,.06)(.92,-.52)(.18,-.48)(-.4,-.99)(-.34,-.32)};
+\foreach \x/\y in {-.83/.65,0/.65,.95/.85,.86/.13,1.1/-.53,.22/-.72,-.45/-1.15,-.6/-.32}\node at (\x,\y) {$-$};
+\node at (.1,-.08) {$+q$};
+\draw[eje] (3,1.1) to[bend right] (1.38,1.45);
+\node[right] at (3,1) {$\displaystyle q_{\rm ind}^{\rm out}=+q\quad\Rightarrow\quad \E=\kc\frac q{r^2}\hat r$};
+\end{esquema}
+Es claro que el campo eléctrico externo a la esfera es generado por la carga inducida en la superficie de la esfera, que es de igual magnitud y signo que la carga encerrada en la cavidad interior, pero repartida en toda la superficie exterior de la esfera conductora. El conductor oculta toda información sobre la naturaleza de la cavidad.
+
+\subsection{Jaula de Faraday}
+Consiste en un conductor con una cavidad vacía en su interior. En presencia de un campo eléctrico externo la cavidad interior queda aislada de este. Como ejemplo piense en un automóvil al cuál le cae un rayo, estas cargas del rayo inducen cargas en la superficie externa del metal que compone la carcaza del automóvil, anulando la influencia del rayo al interior del automóvil, manteniendo al pasajero a salvo.
+\begin{esquema}
+\fill (-3.5,0) circle (2pt) node[above] {$+$};
+\draw[frente] (0,0) ellipse (2 and 1.15);
+\draw[fill=white] (0,0) ellipse (.68 and .57);
+\foreach \t in {0,20,...,340}\node at ({1.8*cos(\t)},{.98*sin(\t)}) {$-$};
+\end{esquema}
+% Foto 18 | 20261216_190626.jpg
+\section{Campo eléctrico sobre una superficie con carga arbitraria}
+Veamos el argumento del campo eléctrico sobre una superficie con carga arbitraria.
+
+Para ello consideremos una superficie gaussiana con forma rectangular, infinitesimalmente pequeña sobre un infinitésimo de área sobre la superficie.
+\begin{esquema}
+\draw[frente] (-3,0) to[bend left=28] (0,.6) to[bend right=24] (3,.8)--(2,-.5) to[bend left=30] (0,-1) to[bend right=45] (-2,-1.1)--cycle;
+\node at (-1.8,.12) {$\sigma$};
+\draw[vecazul] (0,0)--(1,2.2) node[right] {$\E_2$};
+\draw[vecazul] (-1.5,-2.1) node[left] {$\E_1$}--(0,0);
+\draw[vecdorado] (0,0)--(0,2.2) node[left] {$\E_2^\perp$};
+\draw[vecdorado] (0,-2.1)--(0,0) node[midway,right] {$\E_1^\perp$};
+\draw[eje] (-1.5,-2.1)--(0,-2.1) node[right] {$\E_1^\parallel$};
+\draw[eje] (0,0)--(1,0) node[right] {$\E_2^\parallel$};
+\begin{scope}[xshift=7cm]
+\draw[frente] (-3,0)--(2,0)--(3,.95)--(-2,.95)--cycle;
+\node at (-2.23,.43) {$\sigma$};
+\draw[fill=white] (-1,-.14) rectangle (1,.66);
+\draw[frente] (-1,.66)--(1,.66)--(1.6,1.14)--(-.4,1.14)--cycle;
+\draw[fill=UdeCAzul!15] (1,-.14)--(1.6,.34)--(1.6,1.14)--(1,.66)--cycle;
+\draw[vecazul] (.3,.9)--(.3,2.25) node[right] {$\E_2^\perp$};
+\draw[vecazul] (.3,-1.5) node[right] {$\E_1^\perp$}--(.3,-.14);
+\draw[eje] (-.5,.85)--(-.5,1.6) node[above] {$\hat n_1$};
+\draw[eje] (-.5,-.14)--(-.5,-.9) node[below] {$\hat n_2$};
+\draw[eje] (1.35,.63)--(2.3,.63) node[right] {$\hat n_3$};
+\draw[eje] (-1,.25)--(-1.9,.25) node[below=3pt] {$\hat n_4$};
+\draw[thin] (1,.9)--(2,1.6) node[right] {$A$};
+\draw[thin] (1,-.14)--(2,-.55) node[right] {$A$};
+\end{scope}
+\end{esquema}
+Por simplicidad, consideremos $\E_1=\E_1^\perp+\E_1^\parallel$ y $\E_2=\E_2^\perp+\E_2^\parallel$. De modo que analizaremos solo las componentes perpendiculares a la superficie por medio de la ley de Gauss, de modo
+\begin{align*}
+ \oint_\Omega\E\cdot d\vec A
+ &=\int_{\Omega_1}\E_2^\perp\cdot d\vec A_1+\int_{\Omega_2}\E_1^\perp\cdot d\vec A_2+0+0+0+0\\
+ &=\lVert\E_2^\perp\rVert A-\lVert\E_1^\perp\rVert A
+ =\frac{Q_{\rm enc}}{\epsz}=\frac{\sigma A}{\epsz}\\
+ \Rightarrow\quad\lVert\E_2^\perp\rVert A-\lVert\E_1^\perp\rVert A&=\frac{\sigma}{\epsz}A
+\end{align*}
+dividiendo por el área $A$ y multiplicando por un vector normal a la superficie en sentido de $\E_2^\perp$, se obtiene
+\begin{equation*}\tag{1}
+ \E_2^\perp-\E_1^\perp=\frac{\sigma}{\epsz}\hat n.
+\end{equation*}
+% Foto 19 | 20261216_190637.jpg
+Por otra parte, para las componentes paralelas a la superficie, consideramos una trayectoria cerrada que cruza la superficie de forma como se observa en la figura.
+\begin{esquema}
+\draw plot[smooth] coordinates {(-4,0)(-3,.16)(-2,-.15)(-1,.28)(.3,-.25)(1.8,.18)(3,-.1)(4,.15)} node[right] {$\sigma$};
+\foreach \x/\y/\u/\v/\i/\pos in {-1.6/-.75/1.2/-.75/1/below,1.2/-.75/1.6/.75/2/right,1.6/.75/-1.2/.75/3/above,-1.2/.75/-1.6/-.75/4/left}{
+\draw[vecazul] (\x,\y)--(\u,\v) node[midway,\pos,fill=white,inner sep=1pt] {$C_{\i}$};}
+\draw[vecdorado] (-.85,1.48)--(.85,1.48) node[right] {$\E_2^\parallel$};
+\draw[vecdorado] (-.85,-1.48)--(.85,-1.48) node[right] {$\E_1^\parallel$};
+\end{esquema}
+Por principio ya sabemos que el campo eléctrico que circula una trayectoria cerrada es cero $\oint_C\E\cdot d\rvec=0$ lo que para este caso implica que
+\begin{align*}
+ 0=\oint_C\E\cdot d\rvec&=\int_{C_1}\E_1^\parallel\cdot d\rvec_1+0+
+ \int_{C_2}\E_2^\parallel\cdot d\rvec_3+0\\
+ &=\lVert\E_1^\parallel\rVert l-\lVert\E_2^\parallel\rVert l
+ \quad\Rightarrow\quad\lVert\E_2^\parallel\rVert=\lVert\E_1^\parallel\rVert.
+\end{align*}
+La magnitud de las componentes paralelas o tangenciales a la superficie son iguales, esto implica que no hay salto entre estas componentes, es decir que existe continuidad en las componentes tangenciales entre los campos eléctricos $\E_1$ y $\E_2$. Sin embargo, la ecuación (1) indica una discontinuidad entre las componentes perpendiculares a la superficie, por lo que los campos eléctricos $\E_1$ y $\E_2$ presentan discontinuidad al atravesar la superficie. Para concluir de manera sólida, notemos que
+\begin{align*}
+ \E_2-\E_1&=\E_2^\perp+\E_2^\parallel-(\E_1^\perp+\E_1^\parallel)\\
+ &=\E_2^\perp-\E_1^\perp+\lVert\E_2^\parallel\rVert\hat z-\lVert\E_1^\parallel\rVert\hat z
+ =\frac{\sigma}{\epsz}\hat n+0\cdot\hat z.
+\end{align*}
+\begin{equation*}\tag{2}
+ \therefore\quad\E_2-\E_1=\frac{\sigma}{\epsz}\hat n.
+\end{equation*}
+Finalmente, por medio de la ecuación $\E=-\vn\phi$ se deduce de (2) la ecuación
+\[
+ \frac{\p\phi_2}{\p n}-\frac{\p\phi_1}{\p n}=-\frac\sigma{\epsz}.
+\]
+% Foto 20 | 20261216_190653.jpg
+\section{Cálculo del potencial electrostático}
+La 1ra tarea de la electrostática es encontrar el campo eléctrico de dada una distribución estacionaria de cargas. En principio, utilizando la ley de Coulomb y el principio de superposición lineal de modo
+\[
+ \E(\vx)=\kc\int_\Omega\frac{\rho(\vx')(\vx-\vx')}{\distx^3}\,d^3x'.
+\]
+Sin embargo, resolver este tipo de integrales puede volverse dificultoso para inclusive distribuciones de cargas continuas sobre regiones del espacio geométricamente simples. Cuando la geometría de la región posee simetrías y/o su extensión es infinita, es usual utilizar la ley de Gauss para el cómputo de su campo eléctrico en el espacio.
+
+Suele ser más simple utilizar la relación entre la distribución de cargas estacionarias (para ser más preciso, su densidad volumétrica de cargas $\rho$) con el potencial electrostático $\phi$ asociado al campo eléctrico estacionario (generado por $\rho$), para luego obtener $\E$ por medio de $-\vn\phi=\E$. Esto primero calculando el potencial electrostático por medio de la ecuación
+\[
+ \phi(\vx)=\kc\int_\Omega\frac{\rho(\vx')}{\distx}\,d^3x'.
+\]
+Pero inclusive esta integral puede ser difícil de calcular. Por ello, suele ser más común calcular el potencial en todo el espacio por medio de las ecuaciones de Laplace y Poisson
+\[
+ \lap\phi=-\frac\rho{\epsz},\qquad\lap\phi=0
+\]
+% Foto 21 | 20261216_190704.jpg
+donde la ecuación de Poisson nos permite determinar el potencial electrostático en una región del espacio donde se encuentra una distribución de cargas estacionarias con densidad volumétrica de cargas $\rho$. Por otra parte, la ecuación de Laplace permite determinar el potencial electrostático en una región del espacio donde no hay cargas pero sin embargo está presente un campo eléctrico. Dichas ecuaciones pueden ser resueltas de forma general utilizando métodos matemáticos, donde se obtienen soluciones particulares para el sistema físico que se pretende describir por medio de Condiciones de Borde tipo Dirichlet, Neumann o Cauchy.
+
+Las soluciones a las ecuaciones de Laplace son llamadas \underline{funciones armónicas}. (wtf tell say that?!)
+% Lectura dudosa: comentario en inglés entre paréntesis.
+Promedio y ausencia de extremos interiores.
+
+\subsection{Condiciones de Borde y Unicidad}
+\textbf{1er teorema de unicidad.} En un volumen $\phi$ está únicamente determinado si se especifica su valor en toda la frontera. Con carga presente, basta dar $\rho$ en el volumen y $\phi$ en la frontera.
+
+\textbf{2do teorema de unicidad.} En un volumen rodeado por conductores, dado $\rho$ en el interior y carga total $Q_i$ de cada conductor, el campo eléctrico (y el potencial salvo por una constante por conductor) queda únicamente determinado.
+% Foto 22 | 20261216_190719.jpg
+\subsection{Apéndice matemático}
+\textbf{Definición (Ortogonalidad).}
+\begin{itemize}
+\item Un conjunto de funciones $\{f_n(x)\}$ es ortogonal si el producto interno de cualquier par de funciones es distinto de cero.
+% Original: \guillemotleft{}distinto de cero\guillemotright{} en el texto, igualdad a cero en la expresión.
+\item Esto se expresa matemáticamente como $\displaystyle\int f_n(x)f_m(x)\,dx=0$, para $n\ne m$.
+\end{itemize}
+\textbf{Definición (Completitud).}
+Un \underline{conjunto de funciones} es completo si cualquier otra función $f(x)$ puede ser representada como una serie de estas funciones base.
+% Nota al margen: funciones base / base [borde recortado].
+\textbf{Serie.} Esto se expresa como
+\[
+ f(x)=\sum_{n=1}^{\infty}c_nf_n(x).
+\]
+El método de separación de variables entrega soluciones separables tales que forman conjuntos ortogonales y completos en espacios de funciones, lo que permite expandir soluciones generales en series infinitas.
+
+Una función generatriz es un tipo de específico de serie (serie de potencias).
+
+\textbf{Serie (Definición).} Una serie es la suma de los términos de una sucesión. Puede ser finita o infinita y se representa como $\sum_{n=1}^\infty a_n$, donde $a_n$ son los términos de la sucesión.
+% Foto 23 | 20261216_190730.jpg
+\clearpage
+\section{Separación de variables en coordenadas cartesianas}
+\subsection{Two infinitely long grounded metal plates}
+\begin{minipage}{.52\linewidth}
+\begin{esquema}
+\draw[eje] (-3.2,0)--(3.7,0) node[right] {$x$};
+\draw[eje] (0,0)--(0,3) node[above] {$y$};
+\draw[eje] (0,0)--(-2.8,-1.68) node[below] {$z$};
+\foreach \x in {-2,2}{
+ \draw[frente] (\x-1,-.6)--(\x-1,1.4)--(\x+1,2.6)--(\x+1,.6)--cycle;
+ \node at (\x,1) {$\phi_0$};
+ \draw[dashed] (\x+1,2.6)--++(.6,.36);}
+\foreach \y in {0,2}{\draw (-3,\y-.6)--(1,\y-.6)--(3,\y+.6)--(-1,\y+.6)--cycle;}
+\node[above right] at (0,2) {$a$};
+\node[below] at (-2,0) {$-b$};\node[below] at (2,0) {$b$};
+\end{esquema}
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}
+\textit{Boundary conditions}
+\begin{enumerate}[label=\roman*)]
+\item $\phi(x,0)=0$
+\item $\phi(x,a)=0$
+\item $\phi(b,y)=\phi_0$
+\item $\phi(-b,y)=\phi_0$
+\end{enumerate}
+\end{minipage}
+
+Tal como está dada la configuración de este sistema, el potencial es independiente de la coordenada en $z$. Como no hay distribuciones de cargas estacionarias en el espacio, el cálculo del potencial electrostático se efectúa por medio de la ecuación de Laplace. Dada la geometría del sistema, es claro el uso de coordenadas cartesianas. Entonces, proponemos una solución separable $\phi(x,y)=X(x)Y(y)$ como ansatz a la ecuación de Laplace en 2 dimensiones
+\begin{align*}
+ \lap\phi=0&\quad\Rightarrow\quad\frac{\p^2\phi}{\p x^2}+\frac{\p^2\phi}{\p y^2}=0\\
+ &\quad\Rightarrow\quad Y\frac{d^2X}{dx^2}+X\frac{d^2Y}{dy^2}=0\\
+ &\quad\Rightarrow\quad\frac1X\frac{d^2X}{dx^2}=-\frac1Y\frac{d^2Y}{dy^2}=\lambda
+\end{align*}
+donde $\lambda$ es una constante de separación. Se obtiene un sistema de ecuaciones diferenciales ordinarias a partir de la EDP \guillemotleft{}original\guillemotright{}.
+% Foto 24 | 20261216_190743.jpg
+\[
+ \frac{d^2X}{dx^2}-\lambda X=0,\qquad\frac{d^2Y}{dy^2}+\lambda Y=0.
+\]
+Cte.\ de separación negativa. Se tiene la condición de decaimiento $\lim_{x\to\infty}\phi(x,y)=0$.
+% Lectura dudosa, anotación superior de la hoja.
+Establece el potencial inicial. Cte.\ de separación positiva $\to$ modos espaciales. Paredes fijas con potenciales nulos.
+
+El comportamiento de esta constante de separación $\lambda$ (positiva, nula o negativa) definirá el comportamiento de las soluciones de las EDOs. La idea aquí es definir $\lambda$ de tal modo que al imponer las condiciones de borde sobre la variable respectiva de la solución de la EDO respectiva en dicha variable, esta no admita soluciones triviales, es decir que la variable en cuestión sea cero (y por consiguiente anule a la solución en general) al aplicar las condiciones de borde del sistema.
+
+En este caso, sabemos que $\lambda>0$ tal que $k^2=\lambda$ y las soluciones de las EDOs son
+\begin{align*}
+ X(x)&=\overbrace{Ae^{kx}}^{\text{parte creciente}}+\underbrace{Be^{-kx}}_{\text{parte evanescente}}
+ \qquad\text{no acotado},\\
+ Y(y)&=\underbrace{C\sin(ky)+D\sin(ky)}_{\text{confinamiento}}\qquad\text{modos propios senoidales}.
+\end{align*}
+% Original: en la foto 24 se repite \guillemotleft{}sin\guillemotright{}. La foto 25 pasa a \guillemotleft{}cos\guillemotright{} en el segundo sumando.
+La pregunta interesante aquí, para generar intuición física, estas expresiones, $X(x)$ como combinación de exponenciales reales e $Y(y)$ como combinación de funciones sinusoidales, como la superposición de dos ondas, \textquestiondown{}cómo se relacionan físicamente con la configuración del sistema? No hay nada que se propaga puesto que no hay tiempo ni término de inercia. Laplace es una ecuación elíptica (estado estacionario).
+
+En $y$ los senosoidales son modos espaciales fijos por la cavidad y en $x$ cada modo se atenúa.
+% Foto 25 | 20261216_190755.jpg
+Entonces una solución particular es dada por
+\[
+ \phi(x,y)=X(x)Y(y)=(Ae^{kx}+Be^{-kx})(C\sin(ky)+D\cos(ky))
+\]
+donde $A,B,C$ y $D$ son constantes a determinar por las condiciones
+\begin{enumerate}[label=\roman*)]
+\item $\phi(x,0)=0$
+\begin{align*}
+ \Rightarrow\quad\phi(x,0)&=(Ae^{kx}+Be^{-kx})(C\sin(0)+D\cos(0))\\
+ &=(Ae^{kx}+Be^{-kx})D=0\quad\Rightarrow\quad D=0.\\
+ \therefore\quad\phi(x,y)&=(Ae^{kx}+Be^{-kx})C\sin(ky).
+\end{align*}
+\item $\phi(x,a)=0$
+\begin{align*}
+ \Rightarrow\quad\phi(x,a)&=(Ae^{kx}+Be^{-kx})C\sin(ka)=0\\
+ \Rightarrow\quad\sin(ka)&=0\quad\Rightarrow\quad ka=\pi n,\quad n\in\N
+ \quad\Rightarrow\quad k=\frac{\pi n}a.\\
+ \therefore\quad\phi(x,y)&=(Ae^{\frac{\pi n}a x}+Be^{-\frac{\pi n}a x})C\sin\left(\frac{\pi n}a y\right).
+\end{align*}
+\item $\displaystyle\phi(b,y)=\phi_0\Rightarrow\phi(b,y)=(Ae^{\frac{\pi n}a b}+Be^{-\frac{\pi n}a b})C\sin\left(\frac{\pi n}a y\right)=\phi_0.$
+\item $\displaystyle\phi(-b,y)=\phi_0\Rightarrow\phi(-b,y)=(Ae^{-\frac{\pi n}a b}+Be^{\frac{\pi n}a b})C\sin\left(\frac{\pi n}a y\right)=\phi_0.$
+\end{enumerate}
+\begin{align*}
+ \Rightarrow\quad\phi_0=\phi_0\quad&\Rightarrow\quad Ae^{\frac{\pi n}a b}+Be^{-\frac{\pi n}a b}=Ae^{-\frac{\pi n}a b}+Be^{\frac{\pi n}a b}\\
+ &\Rightarrow\quad A(e^{\frac{\pi n}a b}-e^{-\frac{\pi n}a b})=B(e^{\frac{\pi n}a b}-e^{-\frac{\pi n}a b})\\
+ &\Rightarrow\quad A=b.
+% Lectura dudosa: la última letra parece una b minúscula en la foto 25.
+\end{align*}
+% Foto 26 | 20261216_190811.jpg
+\begin{align*}
+ \Rightarrow\quad \phi(x,y)&=A(e^{\frac{\pi n}a x}+e^{-\frac{\pi n}a x})C\sin\left(\frac{\pi n}a y\right)\\
+ &=A\cdot C\cdot\cosh\left(\frac{\pi n}a x\right)\sin\left(\frac{\pi n}a y\right)\\
+ &=\alpha\cosh\left(\frac{\pi n}a x\right)\sin\left(\frac{\pi n}a y\right).
+\end{align*}
+% Original: anotaciones laterales sobre el cono de luz.
+\begin{esquema}
+\node[align=left] at (-3,1) {Cono de luz\\Todo lo que está dentro del cono\\futuro interactúa con $p$.};
+\foreach \i in {0,...,4}{
+ \begin{scope}[xshift=\i*1.62cm]
+ \fill (0,0) circle (1.5pt);
+ \node[above] at (0,2.4) {$t_{\i}$};
+ \ifnum\i>0
+ \draw (0,0)--(-.17*\i,.43*\i) arc[start angle=180,end angle=0,radius=.17*\i]--cycle;
+ \foreach \j in {1,...,\i}\draw[thin] (0,.43*\j) ellipse ({.17*\j} and {.052*\j});
+ \else\node[below] {$p$};\fi
+ \end{scope}}
+\end{esquema}
+Se obtiene una solución particular asociada al $n$-ésimo modo espacial (?)
+\[
+ \phi_n(x,y)=\alpha_n\cosh\left(\frac{\pi n}a x\right)\sin\left(\frac{\pi n}a y\right).
+\]
+Así, la solución general de este sistema con condiciones de borde dadas es
+\[
+ \phi(x,y)=\sum_{n=1}^{\infty}\alpha_n
+ \underbrace{\cosh\left(\frac{\pi n}a x\right)}_{\text{Dominio finito}}
+ \underbrace{\sin\left(\frac{\pi n}a y\right)}_{\text{Confinamiento en }y}.
+\]
+\guillemotleft{}Modos espaciales evanescentes de equilibrio\guillemotright{} que conectan, con mínima energía, los valores de potencial impuestos en ambas paredes de $x$. Físicamente representa modos espaciales fijos por la cavidad.
+% Lectura dudosa: anotación al pie, independiente del ejemplo.
+\[
+ x(t)\longrightarrow\text{mentira}\qquad t(\vx)\longrightarrow\text{verdad}
+\]
+% Foto 27 | 20261216_190822.jpg
+\subsection{Otro ejemplo}
+Un tubo de metal rectangular infinito de lados $a$ y $b$ conectado a tierra, con una tapa en $x=0$ con un potencial específico $V_0(y,z)$ indicada en la figura.
+\begin{esquema}
+\draw[eje] (0,0)--(10,0) node[right] {$x$};
+\draw[eje] (0,0)--(0,3) node[above] {$y$};
+\draw[eje] (0,0)--(-2.25,-1.8) node[below] {$z$};
+\draw[frente] (0,0)--(0,2) node[left] {$a$}--(-1.5,.8)--(-1.5,-1.2) node[left] {$b$}--cycle;
+\foreach \x/\y in {0/0,0/2,-1.5/.8,-1.5/-1.2}{
+ \draw (\x,\y)--++(7,0)--++(0,0) [dashed] --++(3,0);}
+\draw (7,0)--(7,2)--(5.5,.8)--(5.5,-1.2)--cycle;
+\foreach \x in {1.7,1.9,...,3.1}{\draw[thin,UdeCAzul!48] (\x,2)--++(-1.5,-1.2); \draw[thin,UdeCAzul!48] (\x,0)--++(-1.5,-1.2);}
+\draw[eje] (-3,.25) node[left] {$V_0(y,z)$}--(-.8,.35);
+\draw[eje] (3.5,2.9) node[above] {$V=0$} to[bend right] (3,1.4);
+\draw[eje] (3,-2) node[below] {$V=0$} to[bend right] (3,-.6);
+\node at (8.5,-1.75) {$V(x,y,z)\to 0$};
+\end{esquema}
+Este es genuinamente un problema de 3 dimensiones
+\begin{equation*}\tag{1}
+ \frac{\p^2 V}{\p x^2}+\frac{\p^2 V}{\p y^2}+\frac{\p^2 V}{\p z^2}=0
+\end{equation*}
+sujeto a las condiciones de borde
+\[
+ \begin{array}{ll@{\qquad\qquad}ll}
+ \text{i)}& V(x,0,z)=0&\text{iv)}&V(x,y,b)=0\\
+ \text{ii)}& V(x,a,z)=0&\text{v)}&V\to 0\quad\text{as }x\to\infty\\
+ \text{iii)}& V(x,y,0)=0&\text{vi)}&V(0,y,z)=V_0(y,z).
+ \end{array}
+\]
+Al emplear separación de variables, proponemos la solución separable
+\begin{equation*}\tag{2}
+ V(x,y,z)=X(x)Y(y)Z(z)
+\end{equation*}
+de modo que, al sustituir (2) en (1) y dividiendo por (2), se obtiene
+\begin{equation*}\tag{3}
+ \frac1X\frac{d^2 X}{dx^2}+\frac1Y\frac{d^2 Y}{dy^2}+\frac1Z\frac{d^2 Z}{dz^2}=0.
+\end{equation*}
+% Foto 28 | 20261216_190835.jpg
+De la ecuación (3) se sigue
+\[
+ \frac1X\frac{d^2X}{dx^2}=C_1,\quad\frac1Y\frac{d^2Y}{dy^2}=C_2,\quad
+ \frac1Z\frac{d^2Z}{dz^2}=C_3
+\]
+con $C_1+C_2+C_3=0$. Nuestras experiencias previas nos sugieren que $C_1$ ha de ser una constante positiva (puesto que las condiciones de borde que definen el potencial inicial en una tapa y su decaimiento de este a lo largo del eje está en $x$), mientras que $C_2$ y $C_3$ han de ser negativas. Tomando
+\[
+ C_2=-k^2\qquad\text{y}\qquad C_3=-l^2,
+\]
+tenemos $C_1=k^2+l^2$, por lo que
+\[
+ \frac{d^2X}{dx^2}=(k^2+l^2)X,\qquad
+ \frac{d^2Y}{dy^2}=-k^2Y,\qquad
+ \frac{d^2Z}{dz^2}=-l^2Z.
+\]
+Una vez más, separación de variables convierte ecuaciones diferenciales parciales en ecuaciones diferenciales ordinarias. Las soluciones son
+\begin{align*}
+ X(x)&=Ae^{\sqrt{k^2+l^2}\,x}+Be^{-\sqrt{k^2+l^2}\,x}\\
+ Y(y)&=C\sin(ky)+D\cos(ky)\\
+ Z(z)&=E\sin(lz)+F\cos(lz).
+\end{align*}
+% Foto 29 | 20261216_190843.jpg
+Al aplicar las condiciones de borde, se obtiene que $A=D=F=0$, $k=\frac{n\pi}a$ y $l=\frac{m\pi}b$, donde $n,m\in\N$. Así, una solución particular es
+\newcommand{\sy}[1]{\sin\left(\frac{#1\pi}a y\right)}
+\newcommand{\sz}[1]{\sin\left(\frac{#1\pi}b z\right)}
+\[
+ V_{nm}(x,y,z)=C_{nm}\overbrace{e^{-\pi\sqrt{(n/a)^2+(m/b)^2}\,x}}^{\text{evanescimiento en }x}
+ \overbrace{\sy n\sz m}^{\text{modos espaciales}}.
+\]
+Esta solución particular reúne todas las condiciones de borde excepto vi) $V(0,y,z)=V_0(y,z)$. Esta debe ser aplicada o impuesta a la solución general del sistema, la cual es
+\[
+ V(x,y,z)=\sum_{n=1}^\infty\sum_{m=1}^\infty C_{nm}e^{-\pi\sqrt{(n/a)^2+(m/b)^2}\,x}\sy n\sz m
+\]
+de modo
+\[
+ V(0,y,z)=\sum_{n=1}^\infty\sum_{m=1}^\infty C_{nm}\sy n\sz m=V_0(y,z).
+\]
+Para determinar el coeficiente $C_{nm}$ constante, podemos multiplicar la expresión anterior por $\sy{n'}\sz{m'}$, donde $n',m'\in\N$, e integrar sobre $y$ y $z$, de modo
+\begin{multline*}
+ \sum_{n=1}^\infty\sum_{m=1}^\infty C_{nm}\int_0^a\sy n\sy{n'}\,dy
+ \int_0^b\sz m\sz{m'}\,dz\\
+ =\int_0^a\int_0^b V_0(y,z)\sy{n'}\sz{m'}\,dy\,dz.
+\end{multline*}
+\begin{align*}
+ \Rightarrow\quad C_{nm}\overbrace{\int_0^a\sin^2\left(\frac{n\pi}a y\right)dy}^{a/2}
+ \overbrace{\int_0^b\sin^2\left(\frac{m\pi}b z\right)dz}^{b/2}
+ &=\int_0^a\int_0^b V_0(y,z)\sy n\sz m\,dy\,dz.
+\end{align*}
+\[
+ \Rightarrow\quad C_{nm}=\frac4{ab}\int_0^a\int_0^b V_0(y,z)\sy n\sz m\,dy\,dz.
+\]
+% Foto 30 | 20261216_190855.jpg
+Si se mantiene este potencial como constante $V_0$, entonces
+\begin{align*}
+ C_{nm}&=\frac{4V_0}{ab}\int_0^a\sy n\,dy\int_0^b\sz m\,dz\\
+ &=\begin{cases}
+ 0,&\text{si $n$ o $m$ son pares},\\[3pt]
+ \dfrac{16V_0}{\pi^2nm},&\text{si $n$ y $m$ son impares}.
+ \end{cases}
+\end{align*}
+En este caso
+\[
+ V(x,y,z)=\frac{16V_0}{\pi^2}\sum_{\substack{n,m=1\\n,m\ \text{impares}}}^{\infty}
+ \frac1{nm}e^{-\pi\sqrt{(n/a)^2+(m/b)^2}\,x}\sy n\sz m.
+\]
+Esto implica que el potencial decrece rápidamente, por lo que aproximación razonable sería solo mantener los primeros términos, dado que son los que mayor contribución aportan al potencial\ldots
+
+Viendo lo que se evalúa en el curso, creo que no es conveniente ver problemas de potenciales electrostático desde la ecuación de Laplace en coordenadas cartesianas.
+
+\section{Ecuación de Laplace en coordenadas esféricas}
+Al resolver la ecuación de Laplace en coordenadas esféricas, se obtiene
+\[
+ \phi(r,\theta,\varphi)=\sum_{\ell=0}^{\infty}\sum_{m=-\ell}^{\ell}
+ \left[A_{\ell m}r^\ell+B_{\ell m}r^{-(\ell+1)}\right]Y_{\ell m}(\theta,\varphi)
+\]
+donde $A_{\ell m}$ y $B_{\ell m}$ son coeficientes constantes.
+% Foto 31 | 20261216_190908.jpg
+Durante nuestro estudio, veremos casos de esferas sólidas o cascarones esféricos con cargas, por lo que en general tendremos casos con simetría axial. Para tales casos, la solución en coordenadas esféricas de la ecuación de Laplace adopta la expresión
+\[
+ \phi(r,\theta)=\sum_{\ell=0}^\infty\left[A_\ell r^\ell+\frac{b_\ell}{r^{\ell+1}}\right]P_\ell(\cos\theta)
+\]
+donde es importante destacar que
+\begin{itemize}
+\item En el interior de un cascarón o esfera de radio $R$, se tendrá que $b_\ell=0$, entonces
+\[
+ \phi_{\rm inside}(r,\theta)=\sum_{\ell=0}^{\infty}A_\ell r^\ell P_\ell(\cos\theta),\qquad r<R.
+\]
+\item En el exterior del cascarón o esfera de radio $R$, se tendrá $A_\ell=0$, entonces
+\[
+ \phi_{\rm outside}(r,\theta)=\sum_{\ell=0}^{\infty}b_\ell r^{-(\ell+1)}P_\ell(\cos\theta),\qquad R<r.
+\]
+\end{itemize}
+Esto se justifica dado que el potencial electrostático debe ser continuo, por lo que al interior, si $r\to 0$ el término radial $b_\ell r^{-(\ell+1)}$ diverge al infinito. Por otra parte, al exterior $r\to\infty$ el término radial $A_\ell r^\ell$ diverge, pero físicamente $\phi\to 0$, por lo que $A_\ell=0$. De momento no profundizaremos mucho más en esto.
+% Foto 32 | 20261216_190927.jpg
+\section{Expansión multipolar}
+\newcommand{\drp}{d^3r'}
+\newcommand{\rp}{\rvec'}
+\newcommand{\dens}{\rho(\rp)}
+\newcommand{\drnorm}{\lVert\rvec-\rp\rVert}
+\newcommand{\vp}{\vec p}
+Sea una distribución de carga localizada $\dens$, de tamaño característico $a$. El potencial en un punto $\rvec$ del espacio
+\[
+ \phi(\vx)=\kc\int_\Omega\frac{\dens}{\drnorm}\,\drp.
+\]
+Si se evalúa lejos de la distribución ($r\gg a$), puede expandirse el núcleo de Coulomb en potencias de $r'/r$ y escribir $\phi$ como una serie en $1/r$ cuyos coeficientes son los momentos multipolares de $\rho$.
+
+\subsection{Expansión de \texorpdfstring{$1/\drnorm$}{la inversa de la distancia} en polinomios de Legendre}
+Para $r>r'$ la función generatriz de los polinomios de Legendre conduce a
+\[
+ \frac{1}{\drnorm}=\frac1r\sum_{\ell=0}^\infty\left(\frac{r'}r\right)^\ell P_\ell(\cos\theta),
+\]
+donde $\cos\theta=\hat r\cdot\hat r'$.
+
+\emph{Legendre (1752--1833), francés. Fue sucesor de Pierre-Simon Laplace (1749--1827), francés.}
+
+Sustituyendo en la integral de $\phi$ y reordenando por potencias de $1/r$,
+\begin{align*}
+ \phi(\rvec)&=\kc\int_\Omega\frac{\dens}{r}\sum_{\ell=0}^\infty
+ \left(\frac{r'}r\right)^\ell P_\ell(\cos\theta)\,\drp\\
+ &=\kc\sum_{\ell=0}^\infty\frac1{r^{\ell+1}}\int_\Omega r'^\ell\dens P_\ell(\cos\theta)\,\drp.
+\end{align*}
+Los 1ros términos admiten una interpretación cartesiana muy simple (monopolo, dipolo, cuadripolo).
+% Foto 33 | 20261216_190939.jpg
+\subsection{Serie multipolar cartesiana y momentos}
+\[
+ \ell=0\quad\Rightarrow\quad\phi_0(\rvec)=\kc\frac1r\int_\Omega\dens\,\drp
+ \qquad\text{(Término monopolar)}
+\]
+donde $Q=\int_\Omega\dens\,d^3x'$ (carga total o momento monopolar).
+\begin{align*}
+ \ell=1\quad\Rightarrow\quad\phi_1(\rvec)
+ &=\kc\frac1{r^2}\int_\Omega r'\dens\cos\theta\,d^3x',\\
+ &\qquad\cos\theta=\hat r\cdot\hat r'\quad\Rightarrow\quad r'\cos\theta=\hat r\cdot\rp\\
+ &=\kc\frac1{r^2}\int_\Omega\dens\,\hat r\cdot\rp\,\drp\\
+ &=\kc\frac{\hat r}{r^2}\cdot\int_\Omega\dens\,\rp\,\drp\\
+ &=\kc\frac{\hat r\cdot\vp}{r^2},
+\end{align*}
+donde $\vp=\int_\Omega\rp\,\dens\,\drp$ es el momento dipolar y
+$\phi_2(\rvec)=\kc\frac{\hat r\cdot\vp}{r^2}$ es el término dipolar.
+% Original: el subíndice del término dipolar cambia de 1 a 2 en la recapitulación.
+\begin{align*}
+ \ell=2\quad\Rightarrow\quad\phi_2(\rvec)
+ &=\kc\frac1{r^3}\int_\Omega r'\dens\left[\frac12(3\cos^2\theta-1)\right]\drp\\
+ &=\kc\frac1{r^3}\int_\Omega r'\dens\left[\frac12(3(\hat r\cdot\hat r')^2-1)\right]\drp\\
+ &=\ldots
+\end{align*}
+% Foto 34 | 20261216_190951.jpg
+\[
+ \phi(\rvec)=\kc\sum_{\ell=0}^\infty\frac1{r^{\ell+1}}\int r'^\ell P_\ell(\cos\theta)\dens\,\drp,\qquad\cos\theta=\hat r\cdot\hat r'.
+\]
+\begin{align*}
+ \ldots&=\kc\frac1{r^3}\int_\Omega r'\left[\frac12(3(\hat r\cdot\hat r')^2-1)\right]\dens\,\drp\\
+ &=\kc\frac1{r^3}\int_\Omega\left(\frac32r'(\hat r\cdot\hat r')^2-\frac{r'}2\right)\dens\,\drp\\
+ &=\kc\frac1{2r^3}\int_\Omega\left[3\left(\sum_{i=1}^3r_ir_i'\right)^2r'-r'\right]\dens\,\drp\\
+ &=\kc\frac12\frac1{r^3}\int_\Omega\ldots
+\end{align*}
+Está difícil determinar el tensor cuadrimomento.
+
+Veamos el término cuadripolar desde el apunte de Rubilar.
+\[
+ \phi^{(2)}(\vx)=\kc\frac12 Q_{ij}\left(\frac{3x_ix_j}{r^5}-\frac{\delta_{ij}}{r^3}\right)
+\]
+El momento cuadripolar
+\[
+ Q_{ij}:=\int x_ix_j\,\rho(\vx)\,dV.
+\]
+Continuemos el desarrollo\ldots
+% Foto 35 | 20261216_191000.jpg
+\newcommand{\kcuad}{\frac1{8\pi\epsz}\frac1{r^3}}
+\begin{align*}
+ V_{(2)}(\rvec)&=\kc\frac1{r^3}\int r'^2P_2(\cos\theta)\dens\,\drp\\
+ &=\kc\frac1{r^3}\int r'^2\frac12(3\cos^2\theta-1)\dens\,\drp\\
+ &=\kc\frac12\frac1{r^3}\int\left(3r'^2(\hat r\cdot\hat r')^2-r'^2\right)\dens\,\drp\\
+ &=\kcuad\left[3\int r'^2(\hat r_i\hat r_i')(\hat r_j\hat r_j')\dens\,\drp-\int r'^2\dens\,\drp\right]\\
+ &=\kcuad\left[3\int r'^2\left(\hat r_i\hat r_j\frac{x_i'}{r'}\frac{x_j'}{r'}\right)\dens\,\drp-\int r'^2\dens\,\drp\right]\\
+ &=\kcuad\left[3\int\hat r_i\hat r_j x_i'x_j'\dens\,\drp-\int r'^2\dens\,\drp\right]\\
+ &=\kcuad\left[3\hat r_i\hat r_j\int x_i'x_j'\dens\,\drp-\int x_k'x_k'\dens\,\drp\right]\\
+ &=\kcuad\left[3\hat r_i\hat r_j\int x_i'x_j'\dens\,\drp-\int x_i'x_j'\delta_{ij}\dens\,\drp\right]\\
+ &=\kcuad[3\hat r_i\hat r_j Q_{ij}-\delta_{ij}Q_{ij}]\\
+ &=\kcuad Q_{ij}(3\hat r_i\hat r_j-\delta_{ij})\\
+ &=\kc\frac12Q_{ij}\left(\frac3{r^3}\frac{x_i}r\frac{x_j}r-\frac{\delta_{ij}}{r^3}\right)\\
+ &=\kc\frac12Q_{ij}\left(\frac{3x_ix_j}{r^5}-\frac{\delta_{ij}}{r^3}\right),
+ \qquad\hat r_i=\frac{x_i}r,\quad\hat r_i'=\frac{x_i'}r.
+\end{align*}
+\[
+ \therefore\quad V_{(2)}(\rvec)=\kc\frac12 Q_{ij}\left(\frac{3x_ix_j}{r^5}-\frac{\delta_{ij}}{r^3}\right),
+ \qquad Q_{ij}=\int x_i'x_j'\dens\,d^3x'.
+\]
+% Foto 36 | 20261216_191017.jpg
+\subsection{Función generatriz y potencial electrostático}
+\newcommand{\xn}{\lVert\vx\rVert}
+\newcommand{\xpn}{\lVert\vx'\rVert}
+En conclusión, por medio de la función generatriz de los polinomios de Legendre
+\begin{equation*}\tag{1}
+ \frac1{\distx}=\frac1{\xn}\sum_{n=0}^\infty\left(\frac{\xpn}{\xn}\right)^nP_n(\cos\theta),
+ \qquad \cos\theta=\hat x\cdot\hat x'
+\end{equation*}
+para una distribución compacta, pero arbitraria, de carga\ldots
+
+Consideremos entonces una distribución compacta de carga, situemos (sin pérdida de generalidad) el origen del sistema coordenado en un punto representativo de la distribución (no necesariamente su centro de masa o de carga), y consideremos el problema de describir el campo generado por esta distribución en puntos muy alejados de ella, de modo $\xn\gg\xpn$.
+\begin{esquema}
+\draw[frente] plot[smooth cycle] coordinates {(-1.3,1)(-.7,2)(.4,1.8)(1.5,.5)(1.8,-.1)(.1,-.85)(-.9,-.5)};
+\node at (.18,1.54) {$\Omega$};
+\fill (0,0) circle (2pt) node[below] {$O$};
+\draw[vecazul] (0,0)--(-.3,1.1) node[left] {$\vx'$};
+\draw[vecazul] (0,0)--(8,2.6) node[midway,below] {$\vx$};
+\draw[vecdorado] (-.3,1.1)--(8,2.6) node[midway,above] {$\vx-\vx'$};
+\draw (18:.54) arc (18:105:.54) node[midway,above right] {$\theta$};
+\draw[vecverde] (8,2.6)--(9.1,3) node[above] {$\E(\vx)$};
+\draw[eje] (-2.7,-.65) node[left] {$\rho(\vx)\ne 0$} to[bend left] (-.7,.45);
+\node at (-2.95,1.1) {$\cos\theta=\hat x\cdot\hat x'$};
+\end{esquema}
+\textquestiondown{}Por qué $\xn\gg\xpn$ es una condición necesaria? Sí o sí $\vx$ debe estar fuera de la región donde se encuentra la distribución de cargas, pero esa condición es lo único que implica este comportamiento? Sí! Sí, parece ser\ldots
+
+Esto permite reescribir la expresión general para el potencial electrostático, para distribuciones de cargas continuas
+\begin{equation*}\tag{2}
+ \phi(\vx)=\kc\int_\Omega\frac{\rho(\vx')}{\distx}\,d^3x'.
+\end{equation*}
+Sustituyendo en (2) la ecuación (1), se obtiene una función generatriz para el potencial electrostático
+% Foto 37 | 20261216_191033.jpg
+\[
+ \phi(\vx)=\kc\sum_{\ell=0}^\infty\frac1{\xn^{\ell+1}}\int_\Omega\xpn^\ell\rho(\vx')P_\ell(\cos\theta)\,d^3x'.
+\]
+Al expandir los primeros 3 términos de esta expansión en serie, obtenemos los términos
+\[
+ \ell=0,\quad\phi_{(0)}(\vx)=\kc\frac1{\xn}\int_\Omega\rho(\vx')\,d^3x'\qquad\text{(término monopolar)}
+\]
+donde se define como \guillemotleft{}momento monopolar\guillemotright{} a la \guillemotleft{}carga total\guillemotright{} de la distribución
+\[
+ Q=\int_\Omega\rho(\vx')\,d^3x'\qquad\text{(momento monopolar)}.
+\]
+\[
+ \ell=1,\quad\phi_{(1)}(\vx)=\kc\frac1{\xn^2}\int_\Omega\lVert\rp\rVert\rho(\vx')\cos\theta\,d^3x'\quad\text{(término dipolar)}
+\]
+donde se define el \guillemotleft{}momento dipolar\guillemotright{} al vector
+\[
+ \vp=\int_\Omega\lVert\rp\rVert\rho(\vx')\,d^3x'\,\hat x'
+\]
+y el término dipolar puede ser expresado de forma (como se demostró anteriormente)
+\[
+ \phi_{(1)}(\vx)=\kc\frac{\vx\cdot\vp}{\xn^3}.
+\]
+$\ell=2$, el término cuadripolar
+\begin{align*}
+ \phi_{(2)}(\vx)&=\kc\frac1{\lVert\rvec\rVert^3}\int_\Omega\lVert\rp\rVert^2P_2(\cos\theta)\rho(\vx')\,d^3x'\\
+ &=\kc\frac12 Q_{ij}\left(\frac{3x_ix_j}{\xn^5}-\frac{\delta_{ij}}{\xn^3}\right)
+\end{align*}
+donde se define al tensor cuadrimomento o segundo momento
+\[
+ Q_{ij}=\int x_i'x_j'\rho(\vx')\,d^3x'.
+\]
+% Foto 38 | 20261216_191051.jpg
+\subsection{Series y función generatriz}
+\textbf{Series numéricas.} Suma de números reales o complejos. Ejemplo $\displaystyle\sum_{n=1}^\infty\frac1{n^2}$.
+
+\textbf{Series de potencias.} Suma de la forma $\sum_{n=0}^\infty A_n z^n$, donde $z$ es una variable. Estas series pueden definir funciones analíticas en su intervalo de convergencia.
+
+\textbf{Definición (Función generatriz).}
+
+Una función generatriz es un tipo específico de serie de potencias donde los coeficientes $A_n$ representan los términos de una sucesión de interés (ejemplos, números combinatorios, sucesiones como los números de Fibonacci) se representan como
+\[
+ G(x)=\sum_{n=0}^\infty A_n x^n
+\]
+(básicamente una forma fancy de referirse a una serie de potencias).
+
+La diferencia entre una serie de potencia y una función generatriz parece estar únicamente en el comportamiento del coeficiente $n$-ésimo de la serie\ldots\ básicamente los enfoques son distintos\ldots\ una serie de potencias tiene un enfoque al análisis, por lo que la convergencia de esta es asunto importante\ldots\ por otra parte, la función generatriz tiene un enfoque en \guillemotleft{}generar secuencias\guillemotright{}.
+
+Una función generatriz es una serie de potencias, pero el término \guillemotleft{}función generatriz\guillemotright{} implica un cambio de perspectiva. \underline{Se pasa de un interés en la evaluación numérica} y la convergencia (análisis) a un interés en la secuencia de coeficientes y las manipulaciones algebraicas formales (combinatoria/álgebra).
+% Foto 39 | 20261216_191102.jpg
+Retomando la discusión sobre la expansión multipolar. Hemos tomado como \guillemotleft{}herramienta matemática\guillemotright{} la función generatriz de los polinomios de Legendre sobre el potencial electrostático\ldots\ y hemos llegado a una expansión multipolar para este
+\begin{equation*}\tag{*}
+ \Phi(\rvec)=\kc\sum_{n=0}^\infty\frac1{r^{n+1}}\int\dens(r')^n P_n(\cos\theta)\,\drp.
+\end{equation*}
+Esta expansión no es una nueva función generatriz.
+\begin{itemize}
+\item La función generatriz de Legendre genera los polinomios de Legendre como coeficientes.
+\item La expansión multipolar representa una cantidad física (el potencial) como superposición de contribuciones de diferentes multipolos.
+\end{itemize}
+\subsubsection*{Interpretación de los coeficientes}
+\begin{itemize}
+\item En la F.G. los coeficientes $P_n(x)$ son el objeto de interés.
+\item En la expansión multipolar, los coeficientes son momentos multipolares que caracterizan la distribución de carga.
+\end{itemize}
+\subsubsection*{Naturaleza de la serie}
+\begin{itemize}
+\item La expansión multipolar es una serie asintótica que aproxima el potencial lejos de la carga.
+\item Cada término tiene significado físico diferente.
+\end{itemize}
+En síntesis, $(*)$ es una serie asintótica para el potencial, una expansión en momentos multipolares y una aplicación física de la función generatriz de Legendre.
+% Foto 40 | 20261216_191115.jpg
+Así, llevando a cabo la expansión multipolar del potencial electrostático para al menos sus tres primeros términos (monopolar, dipolar y cuadripolar), se obtiene
+\[
+ \Phi(\rvec)=\kc\frac Qr+\kc\frac{\vp\cdot\vx}{r^3}
+ +\kc\frac12Q_{ij}\left(\frac{3x_ix_j}{r^5}-\frac{\delta_{ij}}{r^3}\right)+O(r^{-4})
+\]
+donde $O(r^{-4})$ indica que hemos truncado la serie después del término cuadrupolar.
+
+\textbf{Definición matemática.} $O(r^{-4})$ significa que existe una constante $C>0$ tal que para $r$ suficientemente grande, el valor absoluto del resto es menor o igual a $C\cdot r^{-4}$.
+
+\textbf{Interpretación física.} Los términos despreciados (octupolar, hexadecapolar, etc.) contribuyen con términos que decaen al menos tan rápido como $r^{-4}$ cuando $r\to\infty$.
+
+Por otra parte, es claro que podemos encontrar una expansión multipolar para el campo eléctrico por medio de la relación entre el potencial electrostático asociado a un campo eléctrico (relación diferencial).
+\[
+ \E=-\nabla\Phi
+\]
+\[
+ \Rightarrow\quad\E(\rvec)=-\hat r\frac{\p}{\p r}
+ \left[\kc\sum_{\ell=0}^\infty\frac1{r^{\ell+1}}\int\dens(r')^\ell P_\ell(\cos\theta)\,\drp\right].
+\]
+Los momentos multipolares son cantidades extensivas o aditivas.
+
+Notar que los momentos multipolares dependen en general de la elección del origen o punto representativo de la distribución.
+% Foto 41 | 20261216_191127.jpg
+\subsection{Monopolo ideal y dipolo ideal}
+\underline{Monopolo ideal.} Una carga puntual es un monopolo ideal, ya que (eligiendo el origen en la posición de la carga) el único momento distinto de cero es el momento monopolar.
+
+\underline{Dipolo ideal.} Un dipolo ideal (también llamado dipolo puntual) es un sistema idealizado cuyo único momento multipolar eléctrico no nulo es el momento dipolar.
+\begin{esquema}
+\foreach \yy in {-1,1}{
+ \begin{scope}[yscale=\yy]
+  \draw[thin] plot[smooth] coordinates {(-1.310,0.000) (-1.166,0.000) (-1.022,0.000) (-0.878,0.000) (-0.734,0.000) (-0.590,0.000) (-0.446,0.000) (-0.302,0.000) (-0.158,0.000) (-0.014,0.000) (0.130,0.000) (0.274,0.000) (0.418,0.000) (0.562,0.000) (0.706,0.000) (0.850,0.000) (0.994,0.000) (1.138,0.000) (1.282,0.000) (1.318,0.000)};
+  \draw[-{Latex[length=1.6mm]},thin] (-0.074,0.000)--(0.022,0.000);
+  \draw[thin] plot[smooth] coordinates {(-1.313,0.023) (-1.174,0.060) (-1.035,0.097) (-0.895,0.132) (-0.755,0.165) (-0.614,0.195) (-0.472,0.221) (-0.330,0.241) (-0.186,0.255) (-0.043,0.262) (0.101,0.260) (0.245,0.250) (0.388,0.234) (0.530,0.211) (0.671,0.183) (0.812,0.152) (0.952,0.118) (1.091,0.082) (1.231,0.045) (1.323,0.021)};
+  \draw[-{Latex[length=1.6mm]},thin] (-0.067,0.261)--(0.029,0.262);
+  \draw[thin] plot[smooth] coordinates {(-1.322,0.045) (-1.197,0.117) (-1.072,0.187) (-0.945,0.256) (-0.817,0.321) (-0.686,0.381) (-0.552,0.435) (-0.415,0.480) (-0.275,0.513) (-0.133,0.534) (0.011,0.540) (0.155,0.532) (0.297,0.509) (0.436,0.473) (0.573,0.427) (0.706,0.373) (0.836,0.311) (0.964,0.246) (1.091,0.177) (1.216,0.106) (1.330,0.040)};
+  \draw[-{Latex[length=1.6mm]},thin] (-0.073,0.538)--(0.023,0.540);
+  \draw[thin] plot[smooth] coordinates {(-1.336,0.064) (-1.234,0.165) (-1.131,0.265) (-1.025,0.363) (-0.917,0.458) (-0.804,0.548) (-0.686,0.630) (-0.562,0.704) (-0.433,0.766) (-0.297,0.813) (-0.156,0.843) (-0.013,0.855) (0.131,0.847) (0.272,0.820) (0.409,0.775) (0.540,0.716) (0.665,0.644) (0.784,0.563) (0.897,0.474) (1.007,0.380) (1.113,0.283) (1.216,0.183) (1.319,0.081) (1.344,0.056)};
+  \draw[-{Latex[length=1.6mm]},thin] (-0.072,0.853)--(0.023,0.855);
+  \draw[thin] plot[smooth] coordinates {(-1.355,0.078) (-1.282,0.202) (-1.208,0.326) (-1.131,0.447) (-1.050,0.566) (-0.964,0.682) (-0.871,0.792) (-0.771,0.895) (-0.662,0.989) (-0.544,1.072) (-0.418,1.141) (-0.283,1.192) (-0.143,1.225) (0.000,1.235) (0.144,1.224) (0.284,1.192) (0.418,1.140) (0.545,1.072) (0.662,0.989) (0.771,0.895) (0.871,0.792) (0.964,0.681) (1.051,0.566) (1.131,0.447) (1.208,0.325) (1.283,0.202) (1.355,0.078) (1.361,0.067)};
+  \draw[-{Latex[length=1.6mm]},thin] (-0.084,1.232)--(0.012,1.235);
+  \draw[thin] plot[smooth] coordinates {(-1.377,0.087) (-1.339,0.226) (-1.299,0.364) (-1.256,0.502) (-1.209,0.638) (-1.156,0.772) (-1.097,0.903) (-1.030,1.031) (-0.955,1.153) (-0.870,1.269) (-0.775,1.377) (-0.669,1.475) (-0.553,1.560) (-0.428,1.631) (-0.294,1.684) (-0.154,1.717) (-0.011,1.730) (0.133,1.720) (0.274,1.690) (0.408,1.640) (0.535,1.572) (0.653,1.488) (0.760,1.392) (0.856,1.286) (0.943,1.170) (1.020,1.049) (1.088,0.922) (1.148,0.791) (1.202,0.657) (1.250,0.522) (1.293,0.384) (1.333,0.246) (1.371,0.107) (1.381,0.072)};
+  \draw[-{Latex[length=1.6mm]},thin] (-0.082,1.726)--(0.013,1.730);
+  \draw[thin] plot[smooth] coordinates {(-1.400,0.090) (-1.399,0.234) (-1.397,0.378) (-1.391,0.522) (-1.382,0.666) (-1.368,0.809) (-1.348,0.951) (-1.322,1.093) (-1.288,1.233) (-1.246,1.371) (-1.196,1.506) (-1.136,1.637) (-1.067,1.763) (-0.987,1.883) (-0.897,1.995) (-0.797,2.098) (-0.788,2.106)};
+  \draw[-{Latex[length=1.6mm]},thin] (-1.319,1.105)--(-1.297,1.198);
+  \draw[thin] plot[smooth] coordinates {(-1.423,0.087) (-1.460,0.226) (-1.495,0.366) (-1.528,0.506) (-1.557,0.647) (-1.583,0.789) (-1.604,0.931) (-1.621,1.074) (-1.632,1.218) (-1.637,1.362) (-1.637,1.506) (-1.629,1.649) (-1.615,1.793) (-1.593,1.935) (-1.563,2.076) (-1.554,2.111)};
+  \draw[-{Latex[length=1.6mm]},thin] (-1.616,1.026)--(-1.625,1.122);
+  \draw[thin] plot[smooth] coordinates {(-1.445,0.078) (-1.517,0.203) (-1.587,0.329) (-1.655,0.455) (-1.722,0.583) (-1.786,0.712) (-1.847,0.843) (-1.904,0.974) (-1.958,1.108) (-2.009,1.243) (-2.055,1.379) (-2.098,1.517) (-2.136,1.656) (-2.169,1.796) (-2.198,1.937) (-2.222,2.079) (-2.225,2.102)};
+  \draw[-{Latex[length=1.6mm]},thin] (-1.909,0.986)--(-1.945,1.074);
+  \draw[thin] plot[smooth] coordinates {(-1.464,0.064) (-1.565,0.166) (-1.666,0.269) (-1.766,0.373) (-1.864,0.478) (-1.961,0.584) (-2.056,0.692) (-2.149,0.802) (-2.241,0.913) (-2.330,1.026) (-2.417,1.141) (-2.502,1.257) (-2.585,1.375) (-2.665,1.495) (-2.742,1.616) (-2.818,1.739) (-2.890,1.863) (-2.960,1.989) (-3.005,2.074)};
+  \draw[-{Latex[length=1.6mm]},thin] (-2.271,0.951)--(-2.330,1.026);
+  \draw[thin] plot[smooth] coordinates {(-1.478,0.045) (-1.603,0.117) (-1.727,0.190) (-1.850,0.264) (-1.974,0.339) (-2.096,0.414) (-2.218,0.491) (-2.338,0.570) (-2.458,0.650) (-2.577,0.731) (-2.695,0.813) (-2.813,0.897) (-2.929,0.982) (-3.005,1.039)};
+  \draw[-{Latex[length=1.6mm]},thin] (-2.197,0.479)--(-2.278,0.531);
+  \draw[thin] plot[smooth] coordinates {(-1.487,0.023) (-1.626,0.061) (-1.765,0.098) (-1.904,0.137) (-2.042,0.175) (-2.181,0.215) (-2.319,0.255) (-2.457,0.296) (-2.595,0.337) (-2.733,0.380) (-2.870,0.423) (-3.008,0.466)};
+  \draw[-{Latex[length=1.6mm]},thin] (-2.192,0.218)--(-2.285,0.245);
+  \draw[thin] plot[smooth] coordinates {(-1.490,0.000) (-1.634,0.000) (-1.778,0.000) (-1.922,0.000) (-2.066,0.000) (-2.210,0.000) (-2.354,0.000) (-2.498,0.000) (-2.642,0.000) (-2.786,0.000) (-2.930,0.000) (-3.002,0.000)};
+  \draw[-{Latex[length=1.6mm]},thin] (-2.186,0.000)--(-2.282,0.000);
+ \end{scope}}
+\node[circle,draw=UdeCAzul,fill=UdeCAzul,text=white,inner sep=.3pt,font=\scriptsize] at (-1.4,0) {$+$};
+\node[circle,draw=UdeCAzul,fill=white,inner sep=.3pt,font=\scriptsize] at (1.4,0) {$-$};
+\node[right,align=left] at (3.4,0) {Dipolo\\(dos cargas opuestas)};
+\end{esquema}
+El sistema formado por una carga $q^{(1)}=-q$ y otra $q^{(2)}=+q$, separadas por una distancia $d$ tiene momento monopolar nulo,
+\[
+ Q=\sum_{i=1}^2 q^{(i)}=0\qquad\text{(momento monopolar en cargas puntuales)}
+\]
+mientras que
+\begin{align*}
+ p_i&=(-q)x_i^{(1)}+(+q)x_i^{(2)}=q(x_i^{(2)}-x_i^{(1)})=qd_i,\\
+ p_i&=\sum_{j=1}^2q^{(j)}x_i^{(j)},
+\end{align*}
+donde $\vx^{(j)}$ son las posiciones de las cargas en el espacio y $x_i^{(j)}$ son sus coordenadas.
+\[
+ Q_{ij}=\sum_{\ell=1}^2 q^{(\ell)}x_i^{(\ell)}x_j^{(\ell)}
+ =(-q)x_i^{(1)}x_j^{(1)}+(q)x_i^{(2)}x_j^{(2)}
+\]
+Momento cuadripolar discreto.
+\[
+ Q_{ijk}=\sum_{\ell=1}^2q^{(\ell)}x_i^{(\ell)}x_j^{(\ell)}x_k^{(\ell)}
+ \qquad\leftarrow\quad\text{momento octupolar discreto}.
+\]
+% Foto 42 | 20261216_191141.jpg
+En el límite $\vec d\to\vec 0$, pero tal que $\vp$ sea finito (esto requiere que $q\to\infty$) tendremos
+\[
+ Q_{ij}\to 0,\qquad Q_{ijk}\to 0,
+\]
+y así para todo momento multipolar de orden superior.
+
+\textbf{Dipolo ideal.}
+\[
+ \vx_1=\frac{\vec d}2,\qquad\vx_2=-\frac{\vec d}2,\qquad\vec d=\vx_1-\vx_2
+\]
+\[
+ \phi(\vx)=\frac q{4\pi\epsz}\left[\frac1{\lVert\vx-\vx_1\rVert}-\frac1{\lVert\vx-\vx_2\rVert}\right]
+\]
+\begin{align*}
+ \lVert\vx-\vx_1\rVert^2&=r^2-2\vx\cdot\frac{\vec d}2+\frac{d^2}4=r^2-\vx\cdot\vec d+O(d^2)\\
+ \lVert\vx-\vx_1\rVert&=r\sqrt{1-\frac{\vx\cdot\vec d}{r^2}+O(d^2)}
+ =r\left(1-\frac{\vx\cdot\vec d}{2r^2}+O(d^2)\right).
+\end{align*}
+% Original: en esta línea figuran dos signos menos en los denominadores.
+\begin{align*}
+ \phi(\vx)&=\frac q{4\pi\epsz}\left[
+ \frac1{r\left(1-\frac{\vx\cdot\vec d}{2r^2}+O(d^2)\right)}-
+ \frac1{r\left(1-\frac{\vx\cdot\vec d}{2r^2}+O(d^2)\right)}\right]\\
+ &=\frac q{4\pi\epsz}\frac1r\left[1+\frac{\vx\cdot\vec d}{2r^2}-
+ \left(1-\frac{\vx\cdot\vec d}{2r^2}\right)+O(d^2)\right]\\
+ &=\frac q{4\pi\epsz}\frac{\vx\cdot\vec d}{r^3}+O(d^2).
+\end{align*}
+\begin{esquema}
+\draw[eje] (0,0)--(-2.6,-1.2) node[left] {$x$};
+\draw[eje] (0,0)--(4.7,0) node[right] {$y$};
+\draw[eje] (0,0)--(0,3) node[left] {$z$};
+\draw[vecazul] (0,0)--(1.55,2.05) node[midway,left] {$\vx_1$} node[above] {$-q$};
+\draw[vecazul] (0,0)--(4,.6) node[midway,above] {$\vx_2$} node[right] {$q$};
+\draw[vecdorado] (1.55,2.05)--(4,.6) node[midway,above right] {$\vx_2-\vx_1$};
+\end{esquema}
+% Foto 43 | 20261216_191151.jpg
+En el límite de un dipolo ideal $\vec d\to\vec 0$ y $q\to\infty$, pero $\vp=q\vec d$ finito
+\[
+ \phi_{\vp}(\vx)=\kc\frac{\vp\cdot\vx}{r^3},\qquad r=|\vx|
+\]
+\[
+ \E=-\vn\phi_{\vp}=\kc\frac{(3\vp\cdot\vx)\vx-r^2\vp}{r^5}.
+\]
+Para un dipolo ideal ubicado en la posición $\vx'$, tenemos
+\[
+ \phi_{\vp}(\vx)=\kc\frac{(x_j-x_j')p_j}{|\vx-\vx'|^3}.
+\]
+\begin{esquema}
+\begin{scope}
+\clip (-3,-1.99) rectangle (3,1.99);
+\foreach \s in {1,-1}{
+ \begin{scope}[yscale=\s]
+ \foreach \h in {.62,1.15,1.82,2.75,5.5,13,39}{
+ \draw[thin] plot[smooth,domain=0:180,samples=65,variable=\t] ({\h*sin(\t)^2*cos(\t)},{\h*sin(\t)^3});
+ \ifdim\h pt<2pt\draw[vecazul] (.11,\h)--(-.11,\h);\fi}
+ \foreach \h/\a in {2.75/45,5.5/34,13/24,39/14}{
+ \foreach \sign in {-1,1}{
+ \draw[vecazul] ({\sign*\h*sin(\a)^2*cos(\a)},{\h*sin(\a)^3})--({\sign*\h*sin(\a+\sign*1.5)^2*cos(\a+\sign*1.5)},{\h*sin(\a+\sign*1.5)^3});}}
+ \end{scope}}
+\draw[vecazul] (-3,0)--(0,0);\draw[vecazul] (0,0)--(3,0);
+\fill (0,0) circle (2pt);
+\end{scope}
+\node[align=center] at (0,-2.8) {Dipolo ideal\\$\vp=q\vec d=\mathrm{cte.},\quad\vec d\to\vec 0,\quad q\to\infty$};
+\begin{scope}[xshift=7.6cm]
+\foreach \yy in {-1,1}{
+ \begin{scope}[yscale=\yy]
+  \draw[thin] plot[smooth] coordinates {(-1.310,0.000) (-1.166,0.000) (-1.022,0.000) (-0.878,0.000) (-0.734,0.000) (-0.590,0.000) (-0.446,0.000) (-0.302,0.000) (-0.158,0.000) (-0.014,0.000) (0.130,0.000) (0.274,0.000) (0.418,0.000) (0.562,0.000) (0.706,0.000) (0.850,0.000) (0.994,0.000) (1.138,0.000) (1.282,0.000) (1.318,0.000)};
+  \draw[-{Latex[length=1.6mm]},thin] (-0.074,0.000)--(0.022,0.000);
+  \draw[thin] plot[smooth] coordinates {(-1.313,0.023) (-1.174,0.060) (-1.035,0.097) (-0.895,0.132) (-0.755,0.165) (-0.614,0.195) (-0.472,0.221) (-0.330,0.241) (-0.186,0.255) (-0.043,0.262) (0.101,0.260) (0.245,0.250) (0.388,0.234) (0.530,0.211) (0.671,0.183) (0.812,0.152) (0.952,0.118) (1.091,0.082) (1.231,0.045) (1.323,0.021)};
+  \draw[-{Latex[length=1.6mm]},thin] (-0.067,0.261)--(0.029,0.262);
+  \draw[thin] plot[smooth] coordinates {(-1.322,0.045) (-1.197,0.117) (-1.072,0.187) (-0.945,0.256) (-0.817,0.321) (-0.686,0.381) (-0.552,0.435) (-0.415,0.480) (-0.275,0.513) (-0.133,0.534) (0.011,0.540) (0.155,0.532) (0.297,0.509) (0.436,0.473) (0.573,0.427) (0.706,0.373) (0.836,0.311) (0.964,0.246) (1.091,0.177) (1.216,0.106) (1.330,0.040)};
+  \draw[-{Latex[length=1.6mm]},thin] (-0.073,0.538)--(0.023,0.540);
+  \draw[thin] plot[smooth] coordinates {(-1.336,0.064) (-1.234,0.165) (-1.131,0.265) (-1.025,0.363) (-0.917,0.458) (-0.804,0.548) (-0.686,0.630) (-0.562,0.704) (-0.433,0.766) (-0.297,0.813) (-0.156,0.843) (-0.013,0.855) (0.131,0.847) (0.272,0.820) (0.409,0.775) (0.540,0.716) (0.665,0.644) (0.784,0.563) (0.897,0.474) (1.007,0.380) (1.113,0.283) (1.216,0.183) (1.319,0.081) (1.344,0.056)};
+  \draw[-{Latex[length=1.6mm]},thin] (-0.072,0.853)--(0.023,0.855);
+  \draw[thin] plot[smooth] coordinates {(-1.355,0.078) (-1.282,0.202) (-1.208,0.326) (-1.131,0.447) (-1.050,0.566) (-0.964,0.682) (-0.871,0.792) (-0.771,0.895) (-0.662,0.989) (-0.544,1.072) (-0.418,1.141) (-0.283,1.192) (-0.143,1.225) (0.000,1.235) (0.144,1.224) (0.284,1.192) (0.418,1.140) (0.545,1.072) (0.662,0.989) (0.771,0.895) (0.871,0.792) (0.964,0.681) (1.051,0.566) (1.131,0.447) (1.208,0.325) (1.283,0.202) (1.355,0.078) (1.361,0.067)};
+  \draw[-{Latex[length=1.6mm]},thin] (-0.084,1.232)--(0.012,1.235);
+  \draw[thin] plot[smooth] coordinates {(-1.377,0.087) (-1.339,0.226) (-1.299,0.364) (-1.256,0.502) (-1.209,0.638) (-1.156,0.772) (-1.097,0.903) (-1.030,1.031) (-0.955,1.153) (-0.870,1.269) (-0.775,1.377) (-0.669,1.475) (-0.553,1.560) (-0.428,1.631) (-0.294,1.684) (-0.154,1.717) (-0.011,1.730) (0.133,1.720) (0.274,1.690) (0.408,1.640) (0.535,1.572) (0.653,1.488) (0.760,1.392) (0.856,1.286) (0.943,1.170) (1.020,1.049) (1.088,0.922) (1.148,0.791) (1.202,0.657) (1.250,0.522) (1.293,0.384) (1.333,0.246) (1.371,0.107) (1.381,0.072)};
+  \draw[-{Latex[length=1.6mm]},thin] (-0.082,1.726)--(0.013,1.730);
+  \draw[thin] plot[smooth] coordinates {(-1.400,0.090) (-1.399,0.234) (-1.397,0.378) (-1.391,0.522) (-1.382,0.666) (-1.368,0.809) (-1.348,0.951) (-1.322,1.093) (-1.288,1.233) (-1.246,1.371) (-1.196,1.506) (-1.136,1.637) (-1.067,1.763) (-0.987,1.883) (-0.897,1.995) (-0.797,2.098) (-0.788,2.106)};
+  \draw[-{Latex[length=1.6mm]},thin] (-1.319,1.105)--(-1.297,1.198);
+  \draw[thin] plot[smooth] coordinates {(-1.423,0.087) (-1.460,0.226) (-1.495,0.366) (-1.528,0.506) (-1.557,0.647) (-1.583,0.789) (-1.604,0.931) (-1.621,1.074) (-1.632,1.218) (-1.637,1.362) (-1.637,1.506) (-1.629,1.649) (-1.615,1.793) (-1.593,1.935) (-1.563,2.076) (-1.554,2.111)};
+  \draw[-{Latex[length=1.6mm]},thin] (-1.616,1.026)--(-1.625,1.122);
+  \draw[thin] plot[smooth] coordinates {(-1.445,0.078) (-1.517,0.203) (-1.587,0.329) (-1.655,0.455) (-1.722,0.583) (-1.786,0.712) (-1.847,0.843) (-1.904,0.974) (-1.958,1.108) (-2.009,1.243) (-2.055,1.379) (-2.098,1.517) (-2.136,1.656) (-2.169,1.796) (-2.198,1.937) (-2.222,2.079) (-2.225,2.102)};
+  \draw[-{Latex[length=1.6mm]},thin] (-1.909,0.986)--(-1.945,1.074);
+  \draw[thin] plot[smooth] coordinates {(-1.464,0.064) (-1.565,0.166) (-1.666,0.269) (-1.766,0.373) (-1.864,0.478) (-1.961,0.584) (-2.056,0.692) (-2.149,0.802) (-2.241,0.913) (-2.330,1.026) (-2.417,1.141) (-2.502,1.257) (-2.585,1.375) (-2.665,1.495) (-2.742,1.616) (-2.818,1.739) (-2.890,1.863) (-2.960,1.989) (-3.005,2.074)};
+  \draw[-{Latex[length=1.6mm]},thin] (-2.271,0.951)--(-2.330,1.026);
+  \draw[thin] plot[smooth] coordinates {(-1.478,0.045) (-1.603,0.117) (-1.727,0.190) (-1.850,0.264) (-1.974,0.339) (-2.096,0.414) (-2.218,0.491) (-2.338,0.570) (-2.458,0.650) (-2.577,0.731) (-2.695,0.813) (-2.813,0.897) (-2.929,0.982) (-3.005,1.039)};
+  \draw[-{Latex[length=1.6mm]},thin] (-2.197,0.479)--(-2.278,0.531);
+  \draw[thin] plot[smooth] coordinates {(-1.487,0.023) (-1.626,0.061) (-1.765,0.098) (-1.904,0.137) (-2.042,0.175) (-2.181,0.215) (-2.319,0.255) (-2.457,0.296) (-2.595,0.337) (-2.733,0.380) (-2.870,0.423) (-3.008,0.466)};
+  \draw[-{Latex[length=1.6mm]},thin] (-2.192,0.218)--(-2.285,0.245);
+  \draw[thin] plot[smooth] coordinates {(-1.490,0.000) (-1.634,0.000) (-1.778,0.000) (-1.922,0.000) (-2.066,0.000) (-2.210,0.000) (-2.354,0.000) (-2.498,0.000) (-2.642,0.000) (-2.786,0.000) (-2.930,0.000) (-3.002,0.000)};
+  \draw[-{Latex[length=1.6mm]},thin] (-2.186,0.000)--(-2.282,0.000);
+ \end{scope}}
+\node[circle,draw=UdeCAzul,fill=UdeCAzul,text=white,inner sep=.3pt,font=\scriptsize] at (-1.4,0) {$+$};
+\node[circle,draw=UdeCAzul,fill=white,inner sep=.3pt,font=\scriptsize] at (1.4,0) {$-$};
+
+\end{scope}
+\node[align=center] at (7.6,-2.8) {Dipolo, dos cargas opuestas\\$\vec d=\text{conocida}\quad\text{y}\quad q_1=-q_2$};
+\end{esquema}
+
+\begin{esquema}
+\begin{scope}
+\foreach \yy in {-1,1}{
+ \foreach \xx in {-1,1}{
+ \begin{scope}[yscale=\yy,xscale=\xx]
+  \draw[thin] plot[smooth] coordinates {(0.032,0.606) (0.083,0.471) (0.138,0.338) (0.219,0.220) (0.337,0.139) (0.470,0.084) (0.605,0.033) (0.616,0.028)};
+  \draw[-{Latex[length=1.6mm]},thin] (0.188,0.256)--(0.255,0.188);
+  \draw[thin] plot[smooth] coordinates {(0.065,0.627) (0.166,0.525) (0.266,0.421) (0.366,0.318) (0.471,0.219) (0.574,0.119) (0.633,0.059)};
+  \draw[-{Latex[length=1.6mm]},thin] (0.307,0.378)--(0.375,0.310);
+  \draw[thin] plot[smooth] coordinates {(0.086,0.664) (0.222,0.617) (0.352,0.555) (0.466,0.468) (0.554,0.354) (0.616,0.224) (0.663,0.088) (0.667,0.077)};
+  \draw[-{Latex[length=1.6mm]},thin] (0.431,0.500)--(0.499,0.433);
+  \draw[thin] plot[smooth] coordinates {(0.089,0.706) (0.231,0.725) (0.375,0.726) (0.514,0.692) (0.631,0.610) (0.703,0.486) (0.728,0.345) (0.722,0.201) (0.705,0.082)};
+  \draw[-{Latex[length=1.6mm]},thin] (0.577,0.657)--(0.647,0.591);
+  \draw[thin] plot[smooth] coordinates {(0.077,0.736) (0.203,0.806) (0.335,0.863) (0.475,0.896) (0.618,0.892) (0.751,0.839) (0.849,0.735) (0.896,0.599) (0.894,0.456) (0.857,0.317) (0.797,0.186) (0.733,0.071)};
+  \draw[-{Latex[length=1.6mm]},thin] (0.751,0.839)--(0.822,0.774);
+  \draw[thin] plot[smooth] coordinates {(0.061,0.756) (0.162,0.858) (0.270,0.954) (0.389,1.036) (0.518,1.098) (0.657,1.134) (0.801,1.133) (0.937,1.087) (1.047,0.996) (1.116,0.870) (1.138,0.729) (1.120,0.586) (1.070,0.452) (0.996,0.328) (0.907,0.215) (0.807,0.111) (0.747,0.053)};
+  \draw[-{Latex[length=1.6mm]},thin] (0.977,1.061)--(1.047,0.996);
+  \draw[thin] plot[smooth] coordinates {(0.048,0.766) (0.126,0.887) (0.211,1.003) (0.305,1.112) (0.410,1.211) (0.526,1.296) (0.654,1.363) (0.791,1.406) (0.933,1.421) (1.076,1.401) (1.206,1.342) (1.313,1.246) (1.385,1.122) (1.418,0.982) (1.415,0.839) (1.381,0.699) (1.321,0.568) (1.242,0.448) (1.147,0.340) (1.041,0.242) (0.927,0.154) (0.808,0.074) (0.757,0.042)};
+  \draw[-{Latex[length=1.6mm]},thin] (1.226,1.328)--(1.298,1.264);
+  \draw[thin] plot[smooth] coordinates {(0.037,0.772) (0.097,0.903) (0.163,1.031) (0.236,1.155) (0.317,1.274) (0.409,1.385) (0.510,1.487) (0.622,1.578) (0.744,1.654) (0.875,1.713) (1.014,1.752) (1.157,1.765) (1.300,1.750) (1.436,1.704) (1.557,1.626) (1.654,1.521) (1.722,1.394) (1.758,1.255) (1.764,1.112) (1.742,0.969) (1.697,0.833) (1.632,0.704) (1.551,0.586) (1.456,0.477) (1.351,0.379) (1.237,0.291) (1.117,0.212) (0.991,0.141) (0.862,0.078) (0.764,0.033)};
+  \draw[-{Latex[length=1.6mm]},thin] (1.528,1.649)--(1.601,1.585);
+  \draw[thin] plot[smooth] coordinates {(0.026,0.776) (0.070,0.913) (0.117,1.049) (0.170,1.183) (0.229,1.315) (0.296,1.442) (0.370,1.566) (0.452,1.684) (0.542,1.796) (0.641,1.900) (0.749,1.996) (0.865,2.081) (0.895,2.101)};
+  \draw[-{Latex[length=1.6mm]},thin] (0.307,1.463)--(0.357,1.546);
+  \draw[thin] plot[smooth] coordinates {(0.017,0.778) (0.046,0.919) (0.077,1.060) (0.111,1.200) (0.150,1.339) (0.193,1.476) (0.242,1.611) (0.296,1.745) (0.356,1.876) (0.422,2.004) (0.481,2.108)};
+  \draw[-{Latex[length=1.6mm]},thin] (0.171,1.407)--(0.201,1.499);
+  \draw[thin] plot[smooth] coordinates {(0.009,0.780) (0.025,0.923) (0.042,1.066) (0.061,1.208) (0.082,1.351) (0.106,1.493) (0.133,1.634) (0.163,1.775) (0.196,1.915) (0.232,2.055) (0.244,2.101)};
+  \draw[-{Latex[length=1.6mm]},thin] (0.088,1.386)--(0.104,1.481);
+  \draw[thin] plot[smooth] coordinates {(0.003,0.780) (0.008,0.924) (0.014,1.068) (0.020,1.212) (0.027,1.355) (0.035,1.499) (0.044,1.643) (0.054,1.787) (0.065,1.930) (0.077,2.074) (0.081,2.110)};
+  \draw[-{Latex[length=1.6mm]},thin] (0.029,1.379)--(0.034,1.475);
+ \end{scope}}}
+\node[circle,draw=UdeCAzul,fill=UdeCAzul,text=white,inner sep=.3pt,font=\scriptsize] at (0,0.69) {$+$};
+\node[circle,draw=UdeCAzul,fill=UdeCAzul,text=white,inner sep=.3pt,font=\scriptsize] at (0,-0.69) {$+$};
+\node[circle,draw=UdeCAzul,fill=white,inner sep=.3pt,font=\scriptsize] at (0.69,0) {$-$};
+\node[circle,draw=UdeCAzul,fill=white,inner sep=.3pt,font=\scriptsize] at (-0.69,0) {$-$};
+
+\end{scope}
+\node[align=center] at (0,-2.72) {Cuadripolo (4 cargas puntuales,\\2 positivas, 2 negativas)};
+\begin{scope}[xshift=7.6cm]
+\foreach \sx in {-1,1}{
+ \foreach \syy in {-1,1}{
+ \begin{scope}[xscale=\sx,yscale=\syy]
+ \foreach \h in {.4,.68,.96,1.25,1.54,1.85,2.17,2.5}{
+ \draw[thin] plot[smooth,domain=0:90,samples=40,variable=\t] ({\h*pow(abs(sin(2*\t)),.75)*cos(\t)},{\h*pow(abs(sin(2*\t)),.75)*sin(\t)});
+ }
+ \end{scope}}}
+\fill (0,0) circle (2pt);
+\node at (0,-2.72) {\textquestiondown{}Continuo?};
+\end{scope}
+\end{esquema}
+\[
+ Q=0,\qquad Q_{ij}\ne 0,\qquad p_i=0,\qquad Q_{ijk}=0,\quad\text{etc.}
+\]
+
+\endgroup
+\end{document}
+

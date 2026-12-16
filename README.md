@@ -4,18 +4,15 @@ Apunte de **Electrodinámica Clásica** en desarrollo. El contenido busca integr
 
 El material se construye a partir de notas tomadas en clases, problemas resueltos en tareas, simulaciones numéricas de sistemas físicos específicos y apuntes elaborados desde textos de referencia, como *Introduction to Electrodynamics* de Griffiths.
 
-## Contenido actual
+## Lectura
 
-- estructura local de la electrodinámica clásica;
-- conservación local de la carga;
-- ecuaciones de Maxwell en el vacío;
-- ecuaciones de onda electromagnéticas;
-- ondas planas, polarización y superposición espectral;
-- potenciales electromagnéticos y gauge;
-- potenciales retardados;
-- energía y momentum del campo electromagnético;
-- formulación tensorial y covariante;
-- apéndices breves de apoyo conceptual y matemático.
+[Ver el apunte completo en PDF](electrodinamica_clasica.pdf)
+
+- **Capítulo 0. [Campos, fuentes y potenciales](chapters/00_campos_fuentes_y_potenciales.tex)**. Borrador introductorio sobre campos escalares y vectoriales, carga, corriente, fuerza de Lorentz, potenciales y condiciones de borde.
+- **Capítulo 1. [Electrostática en el vacío](chapters/01_electrostatica_en_el_vacio.tex)**. Primera transcripción de 43 páginas manuscritas. Conserva anotaciones de estudio y pasos intermedios pendientes de revisión, incluidos signos y factores en algunas ecuaciones.
+- **Capítulos 2 a 5.** Estructura local de la electrodinámica clásica, ondas electromagnéticas, potenciales y gauge, potenciales retardados y fuentes en movimiento.
+- **Capítulos 6 a 8.** Secciones previstas para medios materiales, energía y momentum, y formulación covariante.
+- **Apéndices.** Gauge, óptica ondulatoria, ortogonalidad y Fourier.
 
 ## Estructura del repositorio
 
@@ -24,11 +21,12 @@ main.tex
 preamble.tex
 frontmatter.tex
 logo-udec.png
-main.pdf
+electrodinamica_clasica.pdf
 README.md
-electrodinamica2_monolitico_original.tex
 chapters/
   00_introduccion.tex
+  00_campos_fuentes_y_potenciales.tex
+  01_electrostatica_en_el_vacio.tex
   01_estructura_local_de_la_electrodinamica_clasica.tex
   02_ecuaciones_de_onda_electromagneticas_en_el_vacio.tex
   03_potenciales_electromagneticos_y_gauge.tex
@@ -40,6 +38,8 @@ chapters/
   ap_b_conexion_util_con_el_apunte_de_optica_ondulatoria.tex
   ap_c_comentario_matematico_sobre_l_2_ortogonalidad_y_fourier.tex
 ```
+
+El orden de los capítulos lo fija `main.tex`. Los capítulos anteriores conservan sus nombres de archivo. En el capítulo 1, los comentarios `% Foto` identifican las hojas del manuscrito en orden de captura.
 
 El archivo principal del libro es:
 

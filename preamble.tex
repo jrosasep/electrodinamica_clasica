@@ -11,7 +11,7 @@
 \usepackage{mathrsfs}
 \usepackage{bm}
 \usepackage{physics}
-\usepackage{braket}
+\IfFileExists{braket.sty}{\usepackage{braket}}{}
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{xcolor}
@@ -26,7 +26,7 @@
 \usepackage{titlesec}
 \usepackage{setspace}
 \usepackage{csquotes}
-\usepackage{tensor}
+\IfFileExists{tensor.sty}{\usepackage{tensor}}{}
 \usepackage{lastpage}
 \usepackage{tcolorbox}
 \tcbuselibrary{breakable,skins}
@@ -67,35 +67,38 @@
     linkcolor=UdeCAzul,
     citecolor=UdeCAzul,
     urlcolor=UdeCAzul,
-    pdftitle={Electrodinámica 2},
+    pdftitle={Electrodinámica Clásica},
     pdfauthor={José Rosas Sepúlveda}
 }
 
 
 \titleformat{\chapter}[display]
-  {\Huge\bfseries\color{UdeCAzul}}
+  {\Huge\bfseries\raggedright\color{UdeCAzul}}
   {\chaptername\ \thechapter}
   {0.6em}
   {}
 
-\titleformat{\section}{\Large\bfseries\color{UdeCAzul}}{\thesection}{0.6em}{}
+\titleformat{\section}{\Large\bfseries\raggedright\color{UdeCAzul}}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\large\bfseries\color{UdeCAzul}}{\thesubsection}{0.6em}{}
 \titleformat{\subsubsection}{\normalsize\bfseries\color{UdeCAzul}}{\thesubsubsection}{0.6em}{}
 
 % =========================
 %        ENCABEZADO
 % =========================
+\makeatletter
+\newcommand{\PaginaApunte}{\thepage\if@mainmatter\ de \pageref{LastPage}\fi}
+\makeatother
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{Electrodinámica Clásica}
 \rhead{J.R.}
-\cfoot{\thepage\ de \pageref{LastPage}}
+\cfoot{\PaginaApunte}
 
 \fancypagestyle{plain}{
     \fancyhf{}
     \lhead{Electrodinámica Clásica}
     \rhead{J.R.}
-    \cfoot{\thepage\ de \pageref{LastPage}}
+    \cfoot{\PaginaApunte}
 }
 
 % =========================
@@ -168,7 +171,7 @@
 % =========================
 %     DATOS DEL DOCUMENTO
 % =========================
-\newcommand{\TituloApunte}{Electrodinámica 2}
+\newcommand{\TituloApunte}{Electrodinámica Clásica}
 \newcommand{\SubtituloApunte}{Apunte de estudio basado en clases y en las notas de referencia}
 \newcommand{\AutorApunte}{José Ignacio Rosas Sepúlveda}
 \newcommand{\Institucion}{Universidad de Concepción}

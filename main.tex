@@ -5,11 +5,18 @@
 
 \begin{document}
 
+\frontmatter
 \input{frontmatter.tex}
 
+\subfile{chapters/00_introduccion.tex}
+
+% Con openany, el primer capítulo puede comenzar en una página par.
+\let\cleardoublepage\clearpage
 \mainmatter
 
-\subfile{chapters/00_introduccion.tex}
+\subfile{chapters/00_campos_fuentes_y_potenciales.tex}
+
+\subfile{chapters/01_electrostatica_en_el_vacio.tex}
 
 \subfile{chapters/01_estructura_local_de_la_electrodinamica_clasica.tex}
 

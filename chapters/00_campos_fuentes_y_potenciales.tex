@@ -1,0 +1,535 @@
+% !TeX root = ../main.tex
+\documentclass[../main.tex]{subfiles}
+
+\begin{document}
+% El contador avanza al ejecutar \chapter, incluso al compilar por separado.
+\setcounter{chapter}{-1}
+\chapter{Campos, fuentes y potenciales}
+\label{cap:campos-fuentes-potenciales}
+\begingroup
+\raggedbottom
+\newcommand{\posc}{\vec{x}}
+\newcommand{\velc}{\vec{v}}
+\newcommand{\normc}[1]{\lVert #1\rVert}
+\newcommand{\preguntaC}[1]{\par\medskip\noindent\textbf{\color{UdeCAzul}#1}\par\nobreak}
+
+\section{El concepto de campo}
+
+Consideremos dos cargas puntuales en reposo, $Q$ y $q_0$, y supongamos que
+podemos medir la fuerza eléctrica que la primera ejerce sobre la segunda.
+Si retiramos $q_0$, \textquestiondown{}qué queda en el punto donde hacíamos la medición?
+
+La pregunta parece un tanto extraña si pensamos únicamente en la fuerza
+entre las dos partículas. Podemos, sin embargo, llevar distintas cargas de
+prueba al mismo punto $P$ y comparar lo que ocurre. Al duplicar la carga se
+duplica la fuerza. Al cambiar su signo se invierte el sentido de la fuerza.
+En los tres casos, mientras la fuente permanezca inalterada, encontramos
+el mismo vector al dividir la fuerza por la carga de prueba.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \s/\q/\f/\l in {0/{q_0}/{\F}/1.02,5.15/{2q_0}/{2\F}/2.04,10.65/{-q_0}/{-\F}/-1.02}{
+ \begin{scope}[xshift=\s cm]
+ \draw[gray!65,densely dashed] (0,0)--(2.1,0);
+ \fill[UdeCAzul] (0,0) circle (2.5pt) node[below=4pt] {$Q$};
+ \draw[vecdorado] (2.1,0)--++(\l,0) node[above=2pt,black] {$\f$};
+ \fill[UdeCAzul] (2.1,0) circle (2.2pt) node[above=4pt] {$P$} node[below=4pt] {$\q$};
+ \end{scope}}
+\end{tikzpicture}
+
+{\small Misma fuente y mismo punto de observación en tres ensayos, con $Q,q_0>0$.}
+\end{center}
+
+Esta regularidad nos permite atribuir a cada punto del espacio una propiedad
+que podemos estudiar aun en ausencia de la partícula de prueba. Para una
+fuente puntual fija en $\posc_Q$, la ley de Coulomb da
+\begin{equation}
+ \E(\posc)=\frac{Q}{4\pi\epsz}
+ \frac{\posc-\posc_Q}{\normc{\posc-\posc_Q}^{3}},
+ \qquad \posc\ne\posc_Q .
+ \label{eq:cero-coulomb}
+\end{equation}
+La posición de la fuente es un dato. La posición $\posc$ es la que dejamos
+variar para conocer el campo en toda la región que nos interesa.
+
+\preguntaC{De la interacción entre partículas a una descripción local}
+En un problema estático podemos calcular directamente la fuerza entre dos
+cargas. La ventaja física de introducir el campo se vuelve más clara al
+permitir que una de ellas se mueva. Si alteramos la fuente, un observador
+distante registra el cambio con un retardo. \textquestiondown{}Qué ocurre en el espacio
+que separa a la fuente del observador durante ese intervalo?
+
+\clearpage
+Las líneas de fuerza de Faraday ofrecieron una manera de pensar la
+distribución espacial de la interacción. Maxwell estudió cómo formular
+matemáticamente esas ideas y, más tarde, desarrolló una teoría dinámica
+del campo electromagnético.\footnote{J. C. Maxwell, \emph{On Faraday's Lines
+of Force}, leído en la Cambridge Philosophical Society en 1855 y 1856.
+Véase también \href{https://doi.org/10.1098/rstl.1865.0008}{\emph{A Dynamical
+Theory of the Electromagnetic Field}}, \emph{Phil. Trans. R. Soc. Lond.}
+\textbf{155}, 459--512 (1865).}
+En el lenguaje actual, los campos evolucionan en el tiempo y pueden
+transportar energía y momentum a través de regiones vacías de materia.
+Volveremos a la pregunta anterior al estudiar las ondas electromagnéticas
+y los potenciales retardados.
+
+\subsection{El campo, su valor y sus componentes}
+Fijemos un sistema de referencia inercial, una región $\Omega\subseteq\R^3$
+y un intervalo de tiempo $I\subseteq\R$. En lo que sigue usaremos unidades
+del Sistema Internacional. Un campo escalar y uno vectorial se representan,
+respectivamente, mediante aplicaciones de la forma
+\[
+ \begin{aligned}
+ \phi&:\Omega\times I\longrightarrow\R,
+ &(\posc,t)&\longmapsto\phi(\posc,t),\\
+ \E&:\Omega\times I\longrightarrow\R^3,
+ &(\posc,t)&\longmapsto\E(\posc,t).
+ \end{aligned}
+\]
+En coordenadas cartesianas, elegida una base ortonormal
+$\{\hat e_1,\hat e_2,\hat e_3\}$, escribimos
+\[
+ \E(\posc,t)=\sum_{i=1}^{3}E_i(\posc,t)\,\hat e_i,
+ \qquad E_i(\posc,t)=\E(\posc,t)\cdot\hat e_i .
+\]
+Conviene detenerse un momento en la naturaleza de los objetos que
+aparecen en esta igualdad.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Expresión & Objeto matemático\\
+\midrule
+$\E$ & Un campo vectorial.\\
+$\E(\posc_P,t_0)$ & Un vector en el punto $P$ en el instante $t_0$.\\
+$E_i$ & Un campo escalar, fijados la base y el índice $i$.\\
+$E_i(\posc_P,t_0)$ & Un número real con unidades de campo eléctrico.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Por ejemplo, si en $P$ medimos $\E=3\hat e_1+4\hat e_2$ en $\mathrm{N/C}$,
+podemos orientar el primer eje de otra base en la dirección de $\E$.
+Las componentes pasan de $(3,4,0)$ a $(5,0,0)$. Una carga inmóvil en $P$
+experimenta la misma fuerza en ambas descripciones.
+
+Cuando escribamos $\E=-\vec\nabla\phi$, entenderemos una igualdad entre
+campos que vale punto a punto. Si queremos indicar la primera componente
+en coordenadas cartesianas, escribiremos $E_1=-\p\phi/\p x^1$.
+
+\clearpage
+\begingroup
+\setstretch{1.01}
+\setlength{\parskip}{0.24em}
+\section{Las fuentes del campo electromagnético}
+
+\textquestiondown{}Cómo especificamos la posición de todas las cargas de un cuerpo?
+Para unas pocas partículas basta indicar sus cargas $q_i$ y sus posiciones
+$\posc_i(t)$. Si nos interesa, por ejemplo, el campo de una esfera metálica
+cargada a una distancia macroscópica, resulta más útil conocer cuánta carga
+hay en cada porción de su superficie.
+
+\subsection{De una distribución discreta a una descripción continua}
+Sea $V$ un volumen fijo. La carga contenida en él en el instante $t$ se
+puede expresar, según la descripción empleada, como
+\begin{equation}
+ Q_V(t)=\sum_{i\,:\,\posc_i(t)\in V}q_i,
+ \qquad Q_V(t)=\int_V\rho(\posc,t)\,d^3x .
+ \label{eq:cero-carga}
+\end{equation}
+En una descripción macroscópica promediamos sobre volúmenes que contienen
+muchas partículas y que son pequeños en comparación con la escala a la
+que varía la distribución. El signo de $\rho$ informa sobre la carga
+\emph{neta} de cada uno de estos volúmenes.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\begin{scope}
+ \draw[UdeCAzul,very thick] (0,0) .. controls (1.2,2) and (2,-.5) .. (3.6,1);
+ \draw[UdeCDorado,line width=4pt] (1.18,.79)--(1.61,.69);
+ \node[above] at (1.4,.95) {$d\ell$};
+ \node at (1.7,-.62) {$dq=\lambda\,d\ell$};
+\end{scope}
+\begin{scope}[xshift=5cm]
+ \draw[frente] (0,-.1)--(2.8,-.1)--(3.7,1.45)--(.9,1.45)--cycle;
+ \draw[fill=UdeCDorado!45,draw=UdeCDorado!85!black] (1.2,.33)--(1.95,.33)--(2.32,.97)--(1.57,.97)--cycle;
+ \node at (1.77,.65) {$dS$};
+ \node at (1.85,-.62) {$dq=\sigma\,dS$};
+\end{scope}
+\begin{scope}[xshift=10.7cm]
+ \draw[frente] (0,0) rectangle (2.35,1.3);
+ \draw[frente] (0,1.3)--(.68,1.85)--(3.03,1.85)--(2.35,1.3)--cycle;
+ \draw[frente] (2.35,0)--(3.03,.55)--(3.03,1.85)--(2.35,1.3)--cycle;
+ \draw[fill=UdeCDorado!40,draw=UdeCDorado!85!black] (.66,.29) rectangle (1.37,.88);
+ \draw[UdeCDorado!85!black] (.66,.88)--(.91,1.08)--(1.62,1.08)--(1.62,.49)--(1.37,.29) (1.37,.88)--(1.62,1.08);
+ \node at (1,.58) {$dV$};
+ \node at (1.51,-.62) {$dq=\rho\,dV$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Las densidades lineal, superficial y volumétrica se miden en
+$\mathrm{C/m}$, $\mathrm{C/m^2}$ y $\mathrm{C/m^3}$. Un mismo alambre,
+visto a distancias mucho mayores que su radio, puede tratarse como una
+línea cargada. Cerca de su superficie, esa aproximación pierde información
+sobre cómo se reparte la carga en la sección transversal.
+
+\subsection{Una carga puntual como distribución}
+También podemos conservar las posiciones individuales de las partículas
+y seguir utilizando la integral de \eqref{eq:cero-carga}. Para ello
+introducimos la delta de Dirac tridimensional,
+\[
+ \rho(\posc,t)=\sum_{i=1}^N q_i\,\delta^{(3)}\bigl(\posc-\posc_i(t)\bigr).
+\]
+El sentido de esta expresión se aprecia al integrarla. Para una función
+de prueba suave $f$ de soporte compacto,
+\[
+ \int_{\R^3} f(\posc)\rho(\posc,t)\,d^3x
+ =\sum_{i=1}^N q_i f\bigl(\posc_i(t)\bigr).
+\]
+La delta tridimensional tiene dimensiones de inverso de volumen. Al integrar
+$\rho$ en $V$ recuperamos la suma de \eqref{eq:cero-carga}, siempre que
+ninguna partícula esté sobre la frontera.
+
+\clearpage
+\endgroup
+\section{Corriente eléctrica y conservación de la carga}
+
+Pensemos en una sección transversal de un alambre. Si contamos la carga
+que la atraviesa durante un intervalo $dt$, debemos distinguir en qué
+sentido cruza cada portador y cuál es el signo de su carga. Para ello
+elegimos una orientación mediante el vector unitario $\hat n$.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+ \fill[UdeCAzul!5] (0,-.95) rectangle (8,.95);
+ \draw[UdeCAzul] (0,-.95)--(8,-.95) (0,.95)--(8,.95);
+ \draw[UdeCAzul] (0,0) ellipse (.42 and .95);
+ \draw[UdeCAzul] (8,0) ellipse (.42 and .95);
+ \fill[UdeCDorado!22] (2.6,-.95) rectangle (5,.95);
+ \draw[dashed,gray] (2.6,0) ellipse (.42 and .95);
+ \draw[fill=UdeCDorado!25,draw=UdeCDorado!80!black,thick] (5,0) ellipse (.42 and .95);
+ \foreach \x/\y in {.7/.4,1.1/-.45,2/0,3.2/.51,3.56/-.42,4.25/.02,5.85/.53,6.35/-.48,7.2/.12}{
+ \fill[UdeCAzul] (\x,\y) circle (1.6pt);}
+ \draw[vecazul] (3.2,.51)--(4.36,.51) node[midway,above] {$\velc$};
+ \draw[vecdorado] (5,0)--(6.7,0) node[right,black] {$\hat n$};
+ \draw[gray] (2.6,-1.08)--(2.6,-1.52) (5,-1.08)--(5,-1.52);
+ \draw[{Latex}-{Latex}] (2.6,-1.36)--(5,-1.36) node[midway,below] {$v\,dt$};
+ \node[above] at (5,1) {$S$};
+ \node[right,align=left] at (8.7,0) {Portadores de carga $q$\\Densidad numérica $n$\\Área de la sección $A$};
+\end{tikzpicture}
+\end{center}
+Si todos los portadores se desplazan con velocidad $\velc=v\hat n$, con
+$v>0$, atraviesan la sección los que se encontraban a una distancia de
+ella menor que $v\,dt$ del lado de entrada. Para una densidad numérica
+uniforme $n$, la carga que cruza es $dQ_{\rm cruza}=nqAv\,dt$. Luego
+\[
+ I=\frac{dQ_{\rm cruza}}{dt}=nqvA,\qquad
+ \J=nq\velc,\qquad I_S(t)=\int_S\J(\posc,t)\cdot\hat n\,dS .
+\]
+La última igualdad vale también para una distribución no uniforme.
+La corriente $I_S$ es un escalar con signo asociado a la superficie
+orientada. La densidad de corriente $\J$ es un campo vectorial que se
+mide en $\mathrm{A/m^2}$.
+
+\preguntaC{\textquestiondown{}Puede circular corriente por un alambre neutro?}
+Si coexisten varias especies de portadores con velocidades medias
+$\velc_s$, debemos sumar sus contribuciones por separado,
+\[
+ \rho=\sum_s n_s q_s,\qquad \J=\sum_s n_s q_s\velc_s .
+\]
+En un modelo sencillo del metal, los iones en reposo aportan $+ne$ y los
+electrones de conducción $-ne$, con $e>0$. Entonces $\rho=0$, pero
+$\J=-ne\velc_e$ puede ser distinta de cero. La corriente convencional
+apunta en sentido opuesto a la velocidad de deriva de los electrones.
+
+\preguntaC{Balance de carga en un volumen fijo}
+Si sale más carga neta de la que entra, $Q_V$ disminuye. Tomando la
+normal hacia afuera y aplicando el teorema de la divergencia,
+\begin{equation}
+ \frac{d}{dt}\int_V\rho\,dV=-\oint_{\partial V}\J\cdot d\vec S
+ \quad\Longrightarrow\quad \frac{\p\rho}{\p t}+\diver\J=0 .
+ \label{eq:cero-continuidad}
+\end{equation}
+El paso a la ecuación local se justifica porque el balance vale para
+todo volumen fijo, bajo las condiciones de regularidad correspondientes.
+Una corriente estacionaria puede atravesar $V$ sin acumular carga en él.
+
+\clearpage
+\section{Los campos eléctrico y magnético}
+
+Volvamos a la carga de prueba. Hasta aquí la hemos mantenido en reposo.
+Si ahora la hacemos pasar por $P$ con distintas velocidades, encontramos
+que la fuerza electromagnética puede cambiar aun cuando los campos en
+el punto y el instante de la medición sean los mismos. La ley de Lorentz
+expresa esta dependencia en la forma
+\begin{equation}
+ \F_{\rm em}(\posc,\velc,t)=q_0\bigl[\E(\posc,t)+\velc\times\B(\posc,t)\bigr].
+ \label{eq:cero-lorentz}
+\end{equation}
+Los campos que intervienen son los externos a la partícula de prueba.
+Supondremos que la perturbación que esta introduce en las fuentes es
+despreciable. Todas las velocidades se miden en el mismo sistema inercial.
+
+\subsection{Una manera de distinguir las contribuciones a la fuerza}
+Imaginemos dos ensayos en los que la carga pasa por el mismo punto con
+velocidades opuestas. Al sumar y restar las fuerzas obtenemos
+\begin{align*}
+ \frac{\F_{\rm em}(\velc)+\F_{\rm em}(-\velc)}{2q_0}&=\E,\\
+ \frac{\F_{\rm em}(\velc)-\F_{\rm em}(-\velc)}{2q_0}&=\velc\times\B .
+\end{align*}
+Por brevedad omitimos los argumentos comunes $\posc$ y $t$.
+Una única dirección de movimiento deja indeterminada la componente de
+$\B$ paralela a $\velc$. Podemos reconocerla repitiendo el procedimiento
+con otra velocidad que no sea paralela a la primera.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \s/\sig/\lab in {0/1/{\velc},7/-1/{-\velc}}{
+ \begin{scope}[xshift=\s cm]
+ \draw[UdeCAzul!40,rounded corners] (-2.9,-1.43) rectangle (2.9,1.43);
+ \foreach \xx in {-2.45,-1.2,1.2,2.45}{
+ \foreach \yy in {-.98,.98}{\node[UdeCAzul!45] at (\xx,\yy) {$\odot$};}}
+ \draw[vecazul] (0,0)--(1.8*\sig,0) node[above,midway] {$\lab$};
+ \draw[vecdorado] (0,0)--(0,-1.13*\sig) node[right,black] {$\F_B$};
+ \fill (0,0) circle (2pt);
+ \node[above] at (-2.35,1.44) {$\B$};
+ \end{scope}}
+\end{tikzpicture}
+
+{\small Campo magnético saliente del plano, $q_0>0$. Al invertir la velocidad se invierte $\F_B$.}
+\end{center}
+
+\subsection{Trabajo y cambio de dirección}
+Multiplicando escalarmente \eqref{eq:cero-lorentz} por $\velc$, resulta
+\[
+ \frac{dW_{\rm em}}{dt}=\F_{\rm em}\cdot\velc
+ =q_0\E\cdot\velc+q_0(\velc\times\B)\cdot\velc=q_0\E\cdot\velc .
+\]
+La fuerza magnética puede curvar la trayectoria de una partícula aunque
+su rapidez permanezca constante. La parte eléctrica puede además cambiar
+su energía cinética.
+
+\clearpage
+\subsection{Líneas de campo, flujo y circulación}
+
+Al dibujar una línea de campo eléctrico en un instante fijo, construimos
+una curva cuya tangente en cada punto regular tiene la dirección y el
+sentido de $\E$. En cambio, la tangente a la trayectoria de una partícula
+tiene la dirección de su velocidad. Incluso en un campo eléctrico uniforme
+las dos curvas pueden ser muy distintas.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+ \foreach \xx in {0,1.55,3.1,4.65,6.2,7.75,9.3}{
+ \draw[eje,UdeCAzul!40] (\xx,2.95)--(\xx,-.6);}
+ \draw[UdeCDorado!90!black,very thick] plot[smooth,domain=0:8.4,samples=50] (\x,{2.4-.04*\x*\x});
+ \fill[UdeCAzul] (0,2.4) circle (2pt) node[left] {$q_0$};
+ \draw[vecazul] (0,2.4)--(1.9,2.4) node[midway,above] {$\velc_0$};
+ \fill[UdeCAzul] (5,1.4) circle (2pt);
+ \draw[vecazul] (5,1.4)--(6.9,.64) node[right] {$\velc$};
+ \draw[vecdorado] (5,1.4)--(5,-.12) node[below] {$q_0\E$};
+ \node[right] at (9.55,1.25) {$\E=-E_0\hat y$};
+\end{tikzpicture}
+\end{center}
+
+Para una partícula de masa $m$ y carga positiva lanzada horizontalmente
+desde el origen, con $\B=\vec 0$ y en el régimen no relativista, se tiene
+\[
+ x(t)=v_0t,\qquad y(t)=-\frac{q_0E_0}{2m}t^2
+ \quad\Longrightarrow\quad y(x)=-\frac{q_0E_0}{2mv_0^2}x^2 .
+\]
+Las líneas de campo son rectas verticales. La trayectoria es una parábola.
+
+\preguntaC{Dos maneras de interrogar al campo}
+Sobre una superficie orientada $S$ nos interesa la componente normal del
+campo. A lo largo de una curva orientada $C$, la componente tangencial.
+Para un campo vectorial $\vec F$ definimos, respectivamente,
+\[
+ \Phi_S[\vec F]=\int_S\vec F\cdot\hat n\,dS,
+ \qquad
+ \Gamma_C[\vec F]=\int_C\vec F\cdot d\vec\ell .
+\]
+El flujo es una cantidad con signo. En una superficie cerrada, una línea
+que entra y vuelve a salir puede ilustrar contribuciones de signos
+opuestos. El número de líneas que decidimos dibujar es convencional.
+
+Para campos suaves, los teoremas de la divergencia y de Stokes permiten
+pasar de estas integrales a propiedades locales,
+\[
+ \oint_{\partial V}\vec F\cdot d\vec S=\int_V\vec\nabla\cdot\vec F\,dV,
+ \qquad
+ \oint_{\partial S}\vec F\cdot d\vec\ell=\int_S(\vec\nabla\times\vec F)\cdot d\vec S .
+\]
+La divergencia mide el flujo neto saliente por unidad de volumen en el
+límite local. La componente normal del rotacional mide la circulación por
+unidad de área al contraer un pequeño lazo orientado en ese plano.
+
+\clearpage
+\section{Potenciales}
+
+\textquestiondown{}Cuánto trabajo realiza el campo eléctrico cuando una carga $q_0$
+se desplaza desde $a$ hasta $b$? En principio, debemos conocer el campo
+a lo largo de la trayectoria $C$ e integrar
+\[
+ W_{\rm campo}(a\to b)=q_0\int_C\E\cdot d\vec\ell .
+\]
+En electrostática la circulación de $\E$ alrededor de cualquier curva
+cerrada admisible es nula. Si recorremos $C_1$ desde $a$ hasta $b$ y
+volvemos por $C_2$, obtenemos
+\[
+ 0=\oint_{C_1-C_2}\E\cdot d\vec\ell
+   =\int_{C_1}\E\cdot d\vec\ell-\int_{C_2}\E\cdot d\vec\ell .
+\]
+Esta independencia del camino permite asignar a cada punto un escalar
+$\phi$, el potencial electrostático, de modo que
+\begin{equation}
+ \phi(b)-\phi(a)=-\int_a^b\E\cdot d\vec\ell,\qquad
+ \E=-\vec\nabla\phi .
+ \label{eq:cero-diferencia}
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+ \foreach \x in {0,2,4,6,8}{
+ \draw[UdeCAzul!50,dashed] (\x,-1.28)--(\x,1.45);}
+ \foreach \y in {-.85,.85}{\draw[eje] (-.55,\y)--(8.55,\y) node[right] {$\E$};}
+ \draw[UdeCAzul,thick] (0,0)..controls(2,1.8)and(5,1.2)..(8,0);
+ \draw[vecazul] (3.12,1.13)--(3.58,1.11);
+ \draw[UdeCDorado!90!black,thick] (0,0)..controls(2,-1.4)and(6,-1.4)..(8,0);
+ \draw[vecdorado] (3.8,-1.05)--(4.2,-1.05);
+ \fill (0,0) circle (2pt) node[left] {$a$};
+ \fill (8,0) circle (2pt) node[right] {$b$};
+ \node[above] at (3.3,1.16) {$C_1$};
+ \node[below] at (3.4,-1.06) {$C_2$};
+ \node[align=left,right] at (9.25,0) {$\phi(x)=\phi_0-E_0x$\\[3pt]$\E=E_0\hat x$};
+\end{tikzpicture}
+
+{\small Las líneas verticales indican equipotenciales. En ambos caminos $\Delta\phi=-E_0(x_b-x_a)$.}
+\end{center}
+
+\preguntaC{\textquestiondown{}De quién es el trabajo que estamos calculando?}
+Al potencial le asociamos una energía potencial de interacción
+$U=q_0\phi$, elegidas referencias compatibles. Si un agente externo
+traslada la carga sin cambiar su energía cinética y solo intervienen
+ambas fuerzas, se cumple
+\begin{equation}
+ W_{\rm campo}=-\Delta U,\qquad
+ W_{\rm ext}=\Delta U=q_0\,[\phi(b)-\phi(a)] .
+ \label{eq:cero-trabajo}
+\end{equation}
+Por ejemplo, al desplazar una carga positiva hacia la derecha en la
+figura, el campo realiza trabajo positivo y la energía potencial disminuye.
+
+Podemos sumar una constante a $\phi$ sin modificar ninguna diferencia de
+potencial. Para fuentes localizadas solemos elegir $\phi(\infty)=0$ si
+el límite existe. En el campo uniforme de la figura, extendido a todo el
+espacio, esa elección sería imposible.
+
+\clearpage
+\subsection{Del potencial electrostático a los potenciales electromagnéticos}
+
+Consideremos una curva cerrada fija $C$ y una superficie $S$ que la
+tiene por borde. Si el flujo magnético a través de $S$ cambia en el
+tiempo, la ley de Faraday da
+\[
+ \oint_C\E\cdot d\vec\ell=-\frac{d}{dt}\int_S\B\cdot d\vec S .
+\]
+En estas condiciones, intentar describir $\E$ mediante el gradiente de
+un único potencial escalar nos llevaría a una contradicción. La integral
+de un gradiente sobre la curva cerrada sería cero.
+
+Introducimos entonces un potencial vectorial $\A$. En una región
+suficientemente pequeña y regular, las ecuaciones homogéneas de Maxwell
+permiten escribir
+\begin{equation}
+ \B=\rot\A,\qquad
+ \E=-\vec\nabla\phi-\frac{\p\A}{\p t}.
+ \label{eq:cero-potenciales}
+\end{equation}
+La derivada temporal de $\A$ permite dar cuenta de la circulación del
+campo eléctrico inducido. Al tomar el rotacional de la segunda igualdad,
+el término que contiene a $\phi$ desaparece y recuperamos
+$\rot\E=-\p\B/\p t$.
+
+\preguntaC{\textquestiondown{}Cuántos potenciales describen el mismo campo?}
+Si $\chi(\posc,t)$ es una función escalar suficientemente suave, el cambio
+\[
+ \A'=\A+\vec\nabla\chi,\qquad
+ \phi'=\phi-\frac{\p\chi}{\p t}
+\]
+deja invariantes a $\E$ y $\B$. Basta sustituir en
+\eqref{eq:cero-potenciales} y observar que las derivadas mixtas conmutan.
+Estudiaremos esta libertad de \emph{gauge} en detalle más adelante.
+
+\section{¿Basta con conocer las fuentes?}
+
+Dadas las fuentes $\rho$ y $\J$, compatibles con la conservación de la
+carga, queremos determinar los campos que actúan sobre una partícula
+en un punto y en un instante dados. \textquestiondown{}Es suficiente conocer las fuentes?
+
+Imaginemos una región vacía de cargas y corrientes. Tanto un campo nulo
+como una onda electromagnética que atraviesa la región son compatibles
+con $\rho=0$ y $\J=\vec 0$ en ella. Para distinguir estas situaciones
+necesitamos información adicional sobre el estado inicial de los campos
+y las condiciones en la frontera.
+
+\clearpage
+\subsection{El papel de las condiciones de borde}
+
+Podemos ver la misma dificultad sin introducir todavía una dependencia
+temporal. Consideremos el espacio comprendido entre dos planos conductores
+infinitos, situados en $x=0$ y $x=L$. Supongamos que no hay carga en el
+volumen entre ellos y que el sistema es invariante bajo traslaciones
+paralelas a los planos. Por la ley de Gauss y \eqref{eq:cero-diferencia},
+\[
+ \diver\E=\frac{\rho}{\epsz}=0
+ \quad\Longrightarrow\quad
+ \frac{d^2\phi}{dx^2}=0
+ \quad\Longrightarrow\quad
+ \phi(x)=Ax+B .
+\]
+Ahora mantengamos fijos los potenciales de las placas,
+$\phi(0)=V_0$ y $\phi(L)=V_L$. De inmediato se obtiene
+\[
+ \phi(x)=V_0+\frac{V_L-V_0}{L}x,\qquad
+ \E=\frac{V_0-V_L}{L}\,\hat x .
+\]
+\begin{center}
+\begin{tikzpicture}[font=\small]
+ \foreach \s/\vl in {0/{V_0},7.4/{V_L}}{
+ \begin{scope}[xshift=\s cm]
+ \fill[UdeCAzul!10] (0,-1.05) rectangle (4.9,1.05);
+ \foreach \x in {0,4.9}{\draw[UdeCAzul,line width=3pt] (\x,-1.18)--(\x,1.18);}
+ \node[above] at (0,1.23) {$V_0$};
+ \node[above] at (4.9,1.23) {$\vl$};
+ \node[below] at (0,-1.23) {$0$};
+ \node[below] at (4.9,-1.23) {$L$};
+ \end{scope}}
+ \node at (2.45,0) {$\rho=0,\quad \E=\vec 0$};
+ \foreach \y in {-.78,-.39,0,.39,.78}{\draw[vecdorado] (7.53,\y)--(12.17,\y);}
+ \node at (2.45,-1.53) {Placas al mismo potencial};
+ \node at (9.85,-1.53) {$V_0>V_L,\quad \rho=0$};
+\end{tikzpicture}
+\end{center}
+
+La densidad de carga en el volumen es la misma en los dos experimentos.
+Lo que cambia es la carga superficial que se establece en las placas al
+imponer distintos potenciales. Esta distinción será importante cuando
+resolvamos problemas con conductores y cavidades.
+
+\preguntaC{Cuando las fuentes también se mueven}
+Una vez conocidos los campos podemos usar la ley de Lorentz para estudiar
+el movimiento de las cargas. Si estas forman parte de las fuentes, su
+movimiento modifica a su vez $\rho$ y $\J$. En ese caso debemos resolver
+conjuntamente las ecuaciones del campo y las ecuaciones de movimiento de
+la materia.
+
+\begin{cajaidea}
+En el capítulo siguiente comenzaremos por el caso de cargas en reposo.
+Nos preguntaremos cómo obtener $\E$ y $\phi$ a partir de una distribución
+de carga dada, qué información aporta la simetría y qué podemos averiguar
+cuando conocemos el potencial en la frontera, pero ignoramos cómo se
+distribuye la carga sobre ella.
+\end{cajaidea}
+
+\endgroup
+\end{document}
